@@ -1,7 +1,18 @@
 {
-  "updated": "2026-09-02T02:00:14.913Z",
-  "count": 31,
+  "updated": "2026-11-17T03:00:37.444Z",
+  "count": 32,
   "events": [
+    {
+      "name": "Proof of Print Preview Night: 3D Printing and Bitcoin Mining",
+      "date": "2026-11-16T23:30:00.000Z",
+      "end": "2026-11-17T01:30:00.000Z",
+      "cover": "https://images.lumacdn.com/uploads/8k/f275c200-f441-4985-9167-f0797d27a7ba.png",
+      "url": "https://lu.ma/zq5rgcak",
+      "venue": "Fat Cat Fab Lab",
+      "location": "224 W 4th St #250, New York",
+      "price": "Free",
+      "cover_local": "/static/img/event-archive/event-d1f4bb8e92689f85"
+    },
     {
       "name": "Agentic Payments and the Future of Sovereign Money",
       "date": "2026-09-01T22:30:00.000Z",
