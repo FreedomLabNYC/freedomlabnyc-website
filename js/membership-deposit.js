@@ -21,8 +21,11 @@
     sync();
     status.textContent = 'Opening checkout…';
     try {
+      const slot = 'membership-deposit-attempt:' + button.dataset.depositTier;
+      const attempt = sessionStorage.getItem(slot) || crypto.randomUUID();
+      sessionStorage.setItem(slot, attempt);
       const response = await fetch(membershipConfig.apiOrigin + '/api/membership/deposit/checkout', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt },
         body: JSON.stringify({ tier: button.dataset.depositTier, consent: true })
       });
       if (!response.ok) throw new Error();
