@@ -25,7 +25,7 @@ def render_landing(deposit):
         slug, name, monthly = escape(tier['slug']), escape(tier['name']), tier['monthly']
         if deposit:
             action = (f'<button type="button" class="tier-cta" data-deposit-tier="{slug}" '
-                      f'aria-label="Pay ${monthly} deposit for {name}" disabled>Pay ${monthly} deposit</button>')
+                      f'aria-label="Join {name} — pay ${monthly} deposit" disabled>Join {name} — ${monthly} deposit</button>')
         else:
             action = (f'<a class="tier-cta" href="/join/apply/?tier={slug}&amp;source=apply" '
                       f'aria-label="Apply for {name}">Apply</a>')

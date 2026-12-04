@@ -7,13 +7,23 @@
   const consent = document.querySelector('#deposit-consent');
   const buttons = [...document.querySelectorAll('[data-deposit-tier]')];
   const status = document.querySelector('#deposit-status');
+  const result = new URLSearchParams(location.search).get('deposit');
+  if (result === 'complete' || result === 'cancelled') {
+    // The return URL is not proof of payment. Don't encourage a second deposit.
+    status.textContent = result === 'complete'
+      ? 'You’ve returned from checkout. Check your email for a payment receipt before starting another deposit.'
+      : 'Checkout was canceled. You can select a tier below to try again.';
+    document.querySelector('.deposit-terms h2').after(status);
+    status.focus();
+    if (result === 'complete') { consent.disabled = true; return; }
+  }
   let pending = false;
   function sync() {
     buttons.forEach(button => { button.disabled = pending || !consent.checked; });
     consent.disabled = pending;
   }
   consent.addEventListener('change', sync);
-  window.addEventListener('pageshow', () => { pending = false; status.textContent = ''; sync(); });
+  window.addEventListener('pageshow', () => { pending = false; if (!result) status.textContent = ''; sync(); });
   sync();
   buttons.forEach(button => button.addEventListener('click', async () => {
     if (pending || !consent.checked) return;

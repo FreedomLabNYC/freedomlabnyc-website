@@ -25,7 +25,7 @@ def smoke():
             browser = pw.chromium.launch()
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             page.set_default_timeout(6000)
-            errors, requests = [], []
+            errors, requests, keys = [], [], []
             page.on('pageerror', lambda exc: errors.append(str(exc)))
             page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
 
@@ -37,6 +37,7 @@ def smoke():
                     requests.append((url, r.request.post_data_json))
                     if url == API + '/applications': return r.fulfill(json={'ok': True})
                     if url == API + '/api/membership/deposit/checkout':
+                        keys.append(r.request.headers.get('idempotency-key'))
                         # First attempt: reject an untrusted redirect and permit retry.
                         return r.fulfill(json={'url': CHECKOUT if len(requests) > 2 else 'https://example.invalid/'})
                 if r.request.method != 'GET': errors.append('Unexpected write: ' + url)
@@ -68,7 +69,9 @@ def smoke():
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.locator('#hamburger').click(); expect(page.locator('#navMenu a[href="/apply/"]')).to_be_visible()
             page.locator('#hamburger').click()
-            button = page.get_by_role('button', name='Pay $400 deposit for Fire')
+            for tier, price in [('Spark', 100), ('Torch', 250), ('Fire', 400)]:
+                expect(page.get_by_role('button', name=f'Join {tier} — pay ${price} deposit')).to_be_disabled()
+            button = page.get_by_role('button', name='Join Fire — pay $400 deposit')
             expect(button).to_be_disabled()
             page.get_by_role('checkbox').check(); expect(button).to_be_enabled()
             button.click(); expect(page.locator('#deposit-status')).to_contain_text('Checkout could not open')
@@ -77,6 +80,14 @@ def smoke():
                 page.screenshot(path=os.environ['MEMBERSHIP_QA_PNG'])
             button.focus(); button.press('Enter'); page.wait_for_url(CHECKOUT)
             assert requests[1:] == [(API + '/api/membership/deposit/checkout', {'tier':'flamekeeper', 'consent':True})] * 2
+            page.goto(base + '/join/?deposit=complete')
+            expect(page.locator('#deposit-status')).to_contain_text('payment receipt')
+            expect(button).to_be_disabled()
+            page.goto(base + '/join/?deposit=cancelled')
+            expect(page.locator('#deposit-status')).to_contain_text('canceled')
+            page.get_by_role('checkbox').check(); expect(button).to_be_enabled()
+            from uuid import UUID
+            assert len(keys) == 2 and keys[0] == keys[1] and UUID(keys[0]).version == 4
             nojs = browser.new_page(java_script_enabled=False, viewport={'width':390,'height':844})
             nojs.goto(base + '/apply/'); expect(nojs.locator('#navMenu a[href="/apply/"]')).to_be_visible()
             expect(nojs.locator('.tier-cta')).to_have_count(3)
