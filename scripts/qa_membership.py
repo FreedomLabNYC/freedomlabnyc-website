@@ -80,9 +80,23 @@ def smoke():
                 page.screenshot(path=os.environ['MEMBERSHIP_QA_PNG'])
             button.focus(); button.press('Enter'); page.wait_for_url(CHECKOUT)
             assert requests[1:] == [(API + '/api/membership/deposit/checkout', {'tier':'flamekeeper', 'consent':True})] * 2
-            page.goto(base + '/join/?deposit=complete')
-            expect(page.locator('#deposit-status')).to_contain_text('payment receipt')
-            expect(button).to_be_disabled()
+            confirmation = base + '/join/confirmation/'
+            page.goto(base + '/join/?deposit=complete&unused=discard#waitlist-form')
+            page.wait_for_url(confirmation)
+            for width in (320, 390, 1280):
+                page.set_viewport_size({'width':width, 'height':844})
+                response = page.reload()
+                assert response and response.ok and response.url == confirmation
+                expect(page.get_by_role('heading', name='Check your email')).to_be_visible()
+                expect(page.locator('main')).to_contain_text('one calendar month after activation')
+                expect(page.locator('main button, form, [data-deposit-tier]')).to_have_count(0)
+                support = page.get_by_role('link', name='info@freedomlab.nyc', exact=True).first
+                expect(support).to_have_attribute('href', 'mailto:info@freedomlab.nyc')
+                support.focus(); expect(support).to_be_focused()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                if width == 390 and os.environ.get('CONFIRMATION_QA_PNG'):
+                    page.screenshot(path=os.environ['CONFIRMATION_QA_PNG'])
+            assert len(requests) == 3
             page.goto(base + '/join/?deposit=cancelled')
             expect(page.locator('#deposit-status')).to_contain_text('canceled')
             page.get_by_role('checkbox').check(); expect(button).to_be_enabled()
