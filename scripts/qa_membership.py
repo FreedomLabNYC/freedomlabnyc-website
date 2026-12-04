@@ -32,6 +32,10 @@ def smoke():
             def route(r):
                 url = r.request.url
                 if url.startswith(base + '/') and r.request.method == 'GET': return r.continue_()
+                # Keep the deployed script's SRI check meaningful, but never send telemetry.
+                if r.request.method == 'GET' and url.startswith('https://static.cloudflareinsights.com/beacon.min.js/'):
+                    return r.continue_()
+                if url.partition('?')[0] == base + '/cdn-cgi/rum' and r.request.method == 'POST': return r.fulfill(status=204)
                 if url == CHECKOUT: return r.fulfill(body='Checkout fixture')
                 if url.startswith(API + '/') and r.request.method == 'POST':
                     requests.append((url, r.request.post_data_json))
