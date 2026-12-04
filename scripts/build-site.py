@@ -2,6 +2,8 @@
 """Build the Freedom Lab static site with shared HTML partials."""
 from __future__ import annotations
 
+from membership_pages import client_config, render_landing, tier_options
+
 import argparse
 import re
 import shutil
@@ -40,7 +42,7 @@ def route_for(rel: str) -> str:
 def active_section(route: str) -> str:
     if route.startswith(("/events/", "/classes-events/")):
         return "classes-events"
-    for key in ("resources", "contact", "donate", "join"):
+    for key in ("resources", "contact", "donate", "apply"):
         if route.startswith(f"/{key}/"):
             return key
     return ""
@@ -68,6 +70,10 @@ def render_nav(partial: str, route: str) -> str:
 
 
 def compile_html(text: str, rel: str, nav: str, footer: str) -> tuple[str, int, int]:
+    if rel in ("apply/index.html", "join/index.html"):
+        text = text.replace("<!-- membership:landing -->", render_landing(rel == "join/index.html"))
+    if rel == "join/apply/index.html":
+        text = text.replace("<!-- membership:options -->", tier_options())
     route = route_for(rel)
     compiled, nav_count = NAV_PLACEHOLDER.subn(render_nav(nav, route), text)
     compiled, footer_count = FOOTER_PLACEHOLDER.subn(footer.rstrip(), compiled)
@@ -101,6 +107,8 @@ def build(output: Path) -> tuple[int, int, int]:
             shutil.copy2(source, destination)
         copied += 1
 
+    (candidate / "js/membership-config.js").write_text(client_config())
+    copied += 1
     shutil.rmtree(output, ignore_errors=True)
     candidate.replace(output)
     return copied, nav_pages, footer_pages

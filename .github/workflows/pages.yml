@@ -34,6 +34,9 @@ jobs:
       - name: Audit compiled artifact
         run: python3 scripts/audit-built-site.py _site
 
+      - name: Check membership routes
+        run: python3 scripts/test_membership_pages.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 

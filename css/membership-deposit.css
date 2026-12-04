@@ -1,0 +1,9 @@
+.deposit-terms { max-width: 70ch; margin: 0 auto 2rem; padding: 1.3rem; background: #171b19; border-radius: 1rem; color: #fff; }
+.deposit-terms h2 { margin: 0 0 .75rem; }
+.deposit-terms p { margin: .65rem 0; line-height: 1.5; }
+.deposit-terms a { color: #8be779; }
+.deposit-terms label { display: flex; align-items: baseline; gap: .6rem; padding: .6rem 0; cursor: pointer; }
+.deposit-terms input { accent-color: #32d011; flex: none; }
+.stage-tier button.tier-cta { font: inherit; font-weight: bold; cursor: pointer; }
+.stage-tier button:disabled { opacity: .6; cursor: not-allowed; }
+#deposit-status:not(:empty) { margin: 1rem auto; text-align: center; }

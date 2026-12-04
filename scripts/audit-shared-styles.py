@@ -52,7 +52,7 @@ EXPECTED_NAV_LINKS = [
     ('Resources', '/resources/'),
     ('Contact', '/contact/'),
     ('Donate', '/donate/'),
-    ('Apply', '/join/'),
+    ('Apply', '/apply/'),
 ]
 SHARED_CHROME_SELECTOR_TOKENS = (
     '.site-nav-header',

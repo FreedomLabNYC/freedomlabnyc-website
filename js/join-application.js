@@ -1,6 +1,6 @@
 (() => {
-  const API_URL = 'https://api.freedomlab.nyc/applications';
-  const tierPrices = { sparkmaker: 100, torchbearer: 250, flamekeeper: 400 };
+  const API_URL = membershipConfig.apiOrigin + '/applications';
+  const tierPrices = membershipConfig.prices;
   const allowedInterests = new Set([
     'Coworking space',
     'Developing freedom tech',
@@ -16,7 +16,9 @@
   const progress = document.querySelector('[data-progress-current]');
   const status = form.querySelector('.apply-status');
   const success = document.querySelector('.apply-success');
-  const selectedTier = new URLSearchParams(location.search).get('tier');
+  const linkedTier = new URLSearchParams(location.search).get('tier');
+  const tierSelect = form.elements.membership_tier;
+  if (tierSelect && Object.hasOwn(tierPrices, linkedTier)) tierSelect.value = linkedTier;
   const applicationSource = location.pathname.startsWith('/join2/') ? 'join2' : 'join';
   let current = 1;
 
@@ -126,7 +128,8 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!validateStep(current)) return;
-    if (!(selectedTier in tierPrices)) {
+    const selectedTier = tierSelect ? tierSelect.value : linkedTier;
+    if (!Object.hasOwn(tierPrices, selectedTier)) {
       setStatus('Choose a membership before applying.');
       return;
     }

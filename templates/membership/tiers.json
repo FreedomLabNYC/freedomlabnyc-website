@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "sparkmaker",
+    "name": "Spark",
+    "monthly": 100,
+    "benefits": [
+      "Two coworking days each week",
+      "Early access to all events",
+      "50% off paid events",
+      "Member-only events and workshops",
+      "Guest privileges"
+    ]
+  },
+  {
+    "slug": "torchbearer",
+    "name": "Torch",
+    "monthly": 250,
+    "benefits": [
+      "24/7 access",
+      "Early access to all events",
+      "50% off paid events",
+      "Member-only events and workshops",
+      "Guest privileges"
+    ]
+  },
+  {
+    "slug": "flamekeeper",
+    "name": "Fire",
+    "monthly": 400,
+    "benefits": [
+      "24/7 access",
+      "Early access to all events",
+      "Free access to all events",
+      "Member-only events and workshops",
+      "Mail handling",
+      "Guest privileges"
+    ]
+  }
+]

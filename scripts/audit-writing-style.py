@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from membership_pages import render_landing
+
 import argparse
 import re
 import xml.etree.ElementTree as ET
@@ -97,7 +99,10 @@ def sitemap_pages() -> list[tuple[str, Path, str]]:
 
 def extract(path: Path) -> list[tuple[str, str]]:
     parser = CopyExtractor()
-    parser.feed(path.read_text(errors="ignore"))
+    text = path.read_text(errors="ignore")
+    if path == ROOT / "apply/index.html":
+        text = text.replace("<!-- membership:landing -->", render_landing(False))
+    parser.feed(text)
     return parser.items
 
 

@@ -26,7 +26,7 @@
     if (url.hostname === 'luma.com') return 'luma_click';
     if (url.hostname.includes('btcpay')) return 'donate_click';
     if (url.pathname.startsWith('/donate/')) return 'donate_click';
-    if (url.pathname.startsWith('/join/')) return 'join_click';
+    if ((url.pathname.startsWith('/apply/') || url.pathname.startsWith('/join/apply/'))) return 'join_click';
     if (url.pathname.startsWith('/contact/') || href.startsWith('mailto:')) return 'contact_click';
     if (url.hostname && url.hostname !== window.location.hostname) return 'outbound_click';
     return 'internal_click';
