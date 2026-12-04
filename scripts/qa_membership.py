@@ -20,10 +20,10 @@ class Quiet(SimpleHTTPRequestHandler):
 def smoke():
     with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(SITE))) as http:
         Thread(target=http.serve_forever, daemon=True).start()
-        base = f'http://127.0.0.1:{http.server_port}'
+        base = os.environ.get('MEMBERSHIP_QA_BASE', f'http://127.0.0.1:{http.server_port}').rstrip('/')
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
-            page = browser.new_page(viewport={'width': 1280, 'height': 820})
+            page = browser.new_page(service_workers='block', has_touch=True, viewport={'width': 1280, 'height': 820})
             page.set_default_timeout(6000)
             errors, requests, keys = [], [], []
             page.on('pageerror', lambda exc: errors.append(str(exc)))
@@ -69,15 +69,24 @@ def smoke():
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.locator('#hamburger').click(); expect(page.locator('#navMenu a[href="/apply/"]')).to_be_visible()
             page.locator('#hamburger').click()
-            for tier, price in [('Spark', 100), ('Torch', 250), ('Fire', 400)]:
-                expect(page.get_by_role('button', name=f'Join {tier} — pay ${price} deposit')).to_be_disabled()
-            button = page.get_by_role('button', name='Join Fire — pay $400 deposit')
-            expect(button).to_be_disabled()
-            page.get_by_role('checkbox').check(); expect(button).to_be_enabled()
-            button.click(); expect(page.locator('#deposit-status')).to_contain_text('Checkout could not open')
-            if os.environ.get('MEMBERSHIP_QA_PNG'):
-                page.locator('.deposit-terms').scroll_into_view_if_needed()
-                page.screenshot(path=os.environ['MEMBERSHIP_QA_PNG'])
+            checkbox = page.get_by_role('checkbox')
+            button = page.get_by_role('button', name='Continue to Stripe')
+            for width in (1280, 390):
+                page.set_viewport_size({'width':width, 'height':844})
+                for slug, tier, price in [('sparkmaker','Spark',100), ('torchbearer','Torch',250), ('flamekeeper','Fire',400)]:
+                    choice = page.locator(f'[data-deposit-tier="{slug}"]')
+                    expect(choice).to_be_enabled()
+                    choice.focus(); choice.press('Enter') if width == 1280 else choice.tap()
+                    heading = page.locator('#deposit-heading')
+                    expect(heading).to_be_focused(); expect(heading).to_contain_text(tier)
+                    expect(heading).to_contain_text(f'${price}')
+                    expect(button).to_be_disabled(); expect(checkbox).not_to_be_checked()
+                    heading.press('Tab'); expect(checkbox).to_be_focused(); checkbox.press('Space')
+                    expect(button).to_be_enabled(); checkbox.press('Tab'); expect(button).to_be_focused()
+                    assert len(requests) == 1 and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                if os.environ.get('MEMBERSHIP_QA_PNG'):
+                    page.screenshot(path=os.environ['MEMBERSHIP_QA_PNG'].replace('.png', f'-{width}.png'))
+            button.press('Enter'); expect(page.locator('#deposit-status')).to_contain_text('Checkout could not open')
             button.focus(); button.press('Enter'); page.wait_for_url(CHECKOUT)
             assert requests[1:] == [(API + '/api/membership/deposit/checkout', {'tier':'flamekeeper', 'consent':True})] * 2
             confirmation = base + '/join/confirmation/'
@@ -98,11 +107,14 @@ def smoke():
                     page.screenshot(path=os.environ['CONFIRMATION_QA_PNG'])
             assert len(requests) == 3
             page.goto(base + '/join/?deposit=cancelled')
-            expect(page.locator('#deposit-status')).to_contain_text('canceled')
-            page.get_by_role('checkbox').check(); expect(button).to_be_enabled()
+            expect(page.locator('#deposit-notice')).to_contain_text('canceled')
+            expect(page.locator('#deposit-heading')).to_contain_text('Fire'); expect(checkbox).not_to_be_checked()
+            expect(button).to_be_disabled()
             from uuid import UUID
             assert len(keys) == 2 and keys[0] == keys[1] and UUID(keys[0]).version == 4
             nojs = browser.new_page(java_script_enabled=False, viewport={'width':390,'height':844})
+            nojs.route('**/*', route)
+            nojs.goto(base + '/join/'); expect(nojs.locator('#membership-options noscript p')).to_be_visible()
             nojs.goto(base + '/apply/'); expect(nojs.locator('#navMenu a[href="/apply/"]')).to_be_visible()
             expect(nojs.locator('.tier-cta')).to_have_count(3)
             assert not errors, errors

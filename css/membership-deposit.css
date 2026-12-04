@@ -5,5 +5,10 @@
 .deposit-terms label { display: flex; align-items: baseline; gap: .6rem; padding: .6rem 0; cursor: pointer; }
 .deposit-terms input { accent-color: #32d011; flex: none; }
 .stage-tier button.tier-cta { font: inherit; font-weight: bold; cursor: pointer; }
-.stage-tier button:disabled { opacity: .6; cursor: not-allowed; }
+#deposit-review { margin-top: 1.5rem; }
+#deposit-heading, #deposit-notice { scroll-margin-top: 6rem; }
+#deposit-notice:empty, #deposit-status:empty { display: none; }
+#deposit-continue { font: inherit; font-weight: bold; cursor: pointer; }
+.stage-tier button[aria-expanded="true"] { outline: 2px solid #8be779; outline-offset: 3px; }
+#deposit-continue:disabled, .stage-tier button:disabled { opacity: .6; cursor: not-allowed; }
 #deposit-status:not(:empty) { margin: 1rem auto; text-align: center; }
