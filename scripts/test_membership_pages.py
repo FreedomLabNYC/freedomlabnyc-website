@@ -30,6 +30,13 @@ class MembershipPages(unittest.TestCase):
         self.assertEqual(body.count('data-deposit-tier='), 3)
         self.assertNotIn('freedomlab.nyc/join/</loc>', (SITE/'sitemap.xml').read_text())
 
+    def test_cancellation_terms(self):
+        for route in ('join', 'join/confirmation'):
+            body = (SITE / route / 'index.html').read_text()
+            self.assertIn('we’ll refund your deposit in full', body)
+            self.assertIn('Cancel before your next renewal to avoid the next charge.', body)
+        self.assertIn('aria-describedby="deposit-cancellation"', (SITE / 'join/index.html').read_text())
+
     def test_deposit_not_linked_from_site(self):
         for path in SITE.rglob('*.html'):
             parser = Anchors()
