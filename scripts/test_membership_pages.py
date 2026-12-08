@@ -35,12 +35,15 @@ class MembershipPages(unittest.TestCase):
         for benefit in ('50% off paid events', 'Member-only events and workshops', 'Guest privileges'):
             self.assertIn(f'<li class="benefit-shared">{benefit}</li>', body)
         self.assertIn('<li>Two coworking days each week</li>', body)
-        self.assertIn('<li>Official membership / friend of the lab status</li>', body)
+        self.assertIn('<li>Access to member group chat</li>', body)
         # Unshared benefits sit above every shared one on the Fire card.
         fire = body.split('Fire</p>', 1)[1].split('</article>', 1)[0]
         self.assertLess(fire.index('Free access to all events'), fire.index('benefit-shared'))
         self.assertLess(fire.index('Mail handling'), fire.index('benefit-shared'))
-        self.assertIn('Gold bullets mark benefits included in more than one tier.', body)
+        self.assertNotIn('Gold bullets mark benefits', body)
+        self.assertIn('Founding membership is open', body)
+        self.assertEqual(body.count('class="stage-tier"'), 3)
+        self.assertIn('class="pixel-row"', body)
         self.assertNotIn('t-shirt', body)
 
     def test_cancellation_terms(self):

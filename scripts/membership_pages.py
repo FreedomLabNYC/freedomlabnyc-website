@@ -9,6 +9,24 @@ TIERS = json.loads((DIRECTORY / 'tiers.json').read_text())
 BENEFITS = json.loads((DIRECTORY / 'benefits.json').read_text())
 API_ORIGIN = 'https://api.freedomlab.nyc'
 
+# 9x11 pixel-art icons in Freedom Lab greens. '.' is transparent.
+GREENS = {'a': '#0f6b12', 'b': '#1f8f0a', 'c': '#32d011', 'y': '#6fe24a', 'w': '#d9fbd0',
+          'h': '#9df38b', 's': '#2b3d2c', 'S': '#1b271c'}
+SPRITES = {
+    'pixel': ['.........', '.........', '.........', '..ccccc..', '..chhcc..', '..chccc..', '..ccccb..', '..cccbb..', '.........', '.........', '.........'],
+    'sparkmaker': ['.........', '....c....', '.b..c..b.', '..b.y.b..', '...ywy...', 'cyywwwyyc', '...ywy...', '..b.y.b..', '.b..c..b.', '....c....', '.........'],
+    'torchbearer': ['....y....', '...ywy...', '..ycwcy..', '..cywyc..', '..bcycb..', '...bab...', '..sssss..', '...sSs...', '...sSs...', '...sSs...', '...SSS...'],
+    'flamekeeper': ['....a....', '...aa..a.', '..aba.aa.', '.abbbaba.', '.abcbbba.', 'abccycbba', 'abcywycba', 'abccwccba', '.abcycba.', '..abbba..', '...aaa...'],
+    'unlock': ['...hhh...', '..h...h..', '..h...h..', '..h......', '..h......', '.bbbbbbb.', '.bcccccb.', '.bccwccb.', '.bccwccb.', '.bcccccb.', '.bbbbbbb.'],
+}
+
+
+def sprite(key):
+    rects = ''.join(f'<rect x="{x}" y="{y}" width="1.02" height="1.02" fill="{GREENS[ch]}"/>'
+                    for y, row in enumerate(SPRITES[key]) for x, ch in enumerate(row) if ch != '.')
+    return (f'<svg class="tier-sprite" viewBox="0 0 9 11" shape-rendering="crispEdges" '
+            f'aria-hidden="true" focusable="false">{rects}</svg>')
+
 
 def shared_benefits():
     """Benefits offered by more than one tier, for cross-tier color coding."""
@@ -33,7 +51,9 @@ def client_config():
 
 def render_landing(deposit):
     card = Template((DIRECTORY / 'card.tmpl').read_text())
+    row = Template((DIRECTORY / 'pixel-row.tmpl').read_text())
     cards = []
+    pixel = ''
     for tier in TIERS:
         slug, name, monthly = escape(tier['slug']), escape(tier['name']), tier['monthly']
         if deposit:
@@ -47,10 +67,14 @@ def render_landing(deposit):
             f'<li class="benefit-shared">{escape(b)}</li>' if b in shared else f'<li>{escape(b)}</li>'
             for b in tier_benefits(slug)
         )
-        cards.append(card.substitute(name=name, monthly=monthly, benefits=benefits, action=action))
+        fields = dict(name=name, monthly=monthly, benefits=benefits, action=action, sprite=sprite(tier['slug']))
+        if tier['slug'] == 'pixel':
+            pixel = row.substitute(fields)
+        else:
+            cards.append(card.substitute(fields))
     return Template((DIRECTORY / 'landing.tmpl').read_text()).substitute(
         cards='\n        '.join(cards),
-        legend='<p class="soft-launch-note stage-note benefit-legend">Gold bullets mark benefits included in more than one tier.</p>',
+        pixel=pixel,
+        banner=Template((DIRECTORY / 'founding-banner.tmpl').read_text()).substitute(sprite=sprite('unlock')),
         terms=('<noscript><p>Enable JavaScript to select a tier and review the deposit terms.</p></noscript>' if deposit else ''),
-        note=((DIRECTORY / 'deposit-terms.tmpl').read_text().strip() if deposit else
-              '<p class="soft-launch-note stage-note">Apply to be a founding member. Founding prices will be grandfathered in.</p>'))
+        note=((DIRECTORY / 'deposit-terms.tmpl').read_text().strip() if deposit else ''))

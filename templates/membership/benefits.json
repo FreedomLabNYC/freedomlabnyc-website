@@ -7,7 +7,7 @@
   {"benefit": "Two coworking days each week", "tiers": ["sparkmaker"]},
   {"benefit": "Free access to all events", "tiers": ["flamekeeper"]},
   {"benefit": "Mail handling", "tiers": ["flamekeeper"]},
-  {"benefit": "Official membership / friend of the lab status", "tiers": ["pixel"]},
-  {"benefit": "Member newsletter and Signal group chat", "tiers": ["pixel"]},
-  {"benefit": "Monthly day pass (stackable, up to 3 days)", "tiers": ["pixel"]}
+  {"benefit": "Access to member group chat", "tiers": ["pixel"]},
+  {"benefit": "Access to member-only events", "tiers": ["pixel"]},
+  {"benefit": "Monthly day pass (stackable for up to 3 days)", "tiers": ["pixel"]}
 ]

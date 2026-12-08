@@ -519,12 +519,32 @@ body.join-option-page {
   .join-option-page *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 
-/* Four tiers render four-across on wide screens (no orphan card),
-   two-by-two on mid screens, single column below. */
-@media (min-width: 641px) and (max-width: 1099px) {
-  .stage-tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Three workspace tiers (Torch centred and raised by .stage-tier:nth-child(2)),
+   Pixel as a pass row underneath, founding banner above. */
+.stage-tier { position: relative; }
+.tier-sprite { image-rendering: pixelated; filter: drop-shadow(0 0 14px rgba(50, 208, 17, 0.35)); }
+.stage-tier .tier-sprite { position: absolute; top: clamp(1.2rem, 2.6vw, 2rem); right: clamp(1.2rem, 2.6vw, 2rem); width: 44px; height: 54px; }
+.stage-tier .tier-name, .stage-tier .price { padding-right: 60px; }
+
+.pixel-row { position: relative; margin-top: 40px; display: grid; grid-template-columns: auto minmax(130px, auto) minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 22px 30px; border: 1px dashed rgba(50, 208, 17, 0.55); border-radius: 22px; background: linear-gradient(90deg, rgba(50, 208, 17, 0.10), rgba(11, 16, 12, 0.94) 60%); backdrop-filter: blur(16px); box-shadow: 0 22px 70px rgba(0, 0, 0, 0.35); }
+.pixel-row .tier-sprite { width: 48px; height: 59px; }
+.pixel-row .price strong { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+.pixel-row .benefit-list { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.pixel-row .benefit-list li + li { margin-top: 0; }
+.pixel-row .tier-cta { padding: 0 22px; white-space: nowrap; }
+
+.founding-banner { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 0 40px; padding: 18px 24px; border: 1px solid rgba(50, 208, 17, 0.55); border-radius: 18px; background: linear-gradient(90deg, rgba(50, 208, 17, 0.04), rgba(50, 208, 17, 0.16), rgba(50, 208, 17, 0.04)), rgba(11, 16, 12, 0.94); backdrop-filter: blur(16px); text-align: left; }
+.founding-banner .tier-sprite { width: 34px; height: 42px; flex: none; }
+.founding-banner strong { display: block; font: 400 clamp(11px, 1.3vw, 14px)/1.6 'Press Start 2P', monospace; color: var(--fl-green-soft); }
+.founding-banner p { margin: 4px 0 0; color: #d7ddd7; }
+
+@media (max-width: 1020px) {
+  .pixel-row { grid-template-columns: auto minmax(0, 1fr); }
+  .pixel-row .benefit-list, .pixel-row > .tier-cta { grid-column: 1 / -1; }
 }
 
-@media (min-width: 1100px) {
-  .stage-tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .pixel-row { gap: 16px; padding: 1.35rem; border-radius: 18px; margin-top: 24px; }
+  .pixel-row .benefit-list { display: block; }
+  .pixel-row .benefit-list li + li { margin-top: 0.55rem; }
 }
