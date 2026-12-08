@@ -1,5 +1,16 @@
 [
   {
+    "slug": "pixel",
+    "name": "Pixel",
+    "monthly": 25,
+    "benefits": [
+      "Official membership / friend of the lab status",
+      "Member newsletter and Signal group chat",
+      "Free t-shirt when visiting New York",
+      "Monthly day pass (stackable, up to 3 days)"
+    ]
+  },
+  {
     "slug": "sparkmaker",
     "name": "Spark",
     "monthly": 100,
@@ -28,11 +39,11 @@
     "name": "Fire",
     "monthly": 400,
     "benefits": [
+      "Free access to all events",
+      "Mail handling",
       "24/7 access",
       "Early access to all events",
-      "Free access to all events",
       "Member-only events and workshops",
-      "Mail handling",
       "Guest privileges"
     ]
   }

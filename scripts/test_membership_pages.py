@@ -20,15 +20,27 @@ class MembershipPages(unittest.TestCase):
         path = SITE / 'apply/index.html'
         self.assertTrue(path.is_file(), 'public application landing page missing')
         body = path.read_text()
-        for slug in ('sparkmaker', 'torchbearer', 'flamekeeper'):
+        for slug in ('pixel', 'sparkmaker', 'torchbearer', 'flamekeeper'):
             self.assertIn(f'/join/apply/?tier={slug}', body)
         self.assertNotIn('membership-deposit.js', body)
 
     def test_deposits_private(self):
         body = (SITE / 'join/index.html').read_text()
         self.assertIn('noindex', body)
-        self.assertEqual(body.count('data-deposit-tier='), 3)
+        self.assertEqual(body.count('data-deposit-tier='), 4)
         self.assertNotIn('freedomlab.nyc/join/</loc>', (SITE/'sitemap.xml').read_text())
+
+    def test_shared_benefits_marked_and_ordered(self):
+        body = (SITE / 'apply/index.html').read_text()
+        for benefit in ('50% off paid events', 'Member-only events and workshops', 'Guest privileges'):
+            self.assertIn(f'<li class="benefit-shared">{benefit}</li>', body)
+        self.assertIn('<li>Two coworking days each week</li>', body)
+        self.assertIn('<li>Official membership / friend of the lab status</li>', body)
+        # Unshared benefits sit above every shared one on the Fire card.
+        fire = body.split('Fire</p>', 1)[1].split('</article>', 1)[0]
+        self.assertLess(fire.index('Free access to all events'), fire.index('benefit-shared'))
+        self.assertLess(fire.index('Mail handling'), fire.index('benefit-shared'))
+        self.assertIn('Gold bullets mark benefits included in more than one tier.', body)
 
     def test_cancellation_terms(self):
         for route in ('join', 'join/confirmation'):

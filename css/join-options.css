@@ -130,6 +130,19 @@ body.join-option-page {
   transform: rotate(45deg);
 }
 
+.benefit-list li.benefit-shared {
+  color: #e3c37a;
+}
+
+.benefit-list li.benefit-shared::before {
+  background: #d9b45b;
+  border-color: #d9b45b;
+}
+
+.benefit-legend {
+  margin-top: 1.1rem;
+}
+
 .tier-name {
   margin: 0;
   color: var(--fl-green-soft);
