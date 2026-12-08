@@ -37,13 +37,14 @@ def shared_benefits():
 
 
 def tier_benefits(slug):
-    """Deterministic card order: pinned benefits first (matrix order),
-    then tier-unique benefits, then remaining shared benefits."""
-    shared = shared_benefits()
+    """Deterministic card order: pinned benefits first (matrix order), then
+    tier-unique benefits, then benefits shared with other tiers. Ordering
+    follows multi-tier membership; color (shared_benefits) is independent."""
+    multi = {b['benefit'] for b in BENEFITS if len(b['tiers']) > 1}
     mine = [b['benefit'] for b in BENEFITS if slug in b['tiers']]
     pinned = [b['benefit'] for b in BENEFITS if slug in b['tiers'] and b.get('pin') == 'top']
     rest = [b for b in mine if b not in pinned]
-    return pinned + [b for b in rest if b not in shared] + [b for b in rest if b in shared]
+    return pinned + [b for b in rest if b not in multi] + [b for b in rest if b in multi]
 
 
 def tier_options():
