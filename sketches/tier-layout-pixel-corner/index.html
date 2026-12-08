@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel corner + main trio — layout study | Freedom Lab NYC</title>
+<style>@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url('https://freedomlab.nyc/static/fonts/press-start-2p-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('https://freedomlab.nyc/static/fonts/space-grotesk-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url('https://freedomlab.nyc/static/fonts/jetbrains-mono-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<style>/* Freedom Lab join-page layout studies */
+:root {
+  --fl-green: #32d011;
+  --fl-green-soft: #9df38b;
+  --fl-ink: #070a08;
+  --fl-surface: #0d120e;
+  --fl-surface-2: #121913;
+  --fl-text: #f5f7f4;
+  --fl-muted: #a9b3aa;
+  --fl-line: rgba(245, 247, 244, 0.16);
+  --fl-radius: 22px;
+  --fl-max: 1420px;
+}
+
+body.join-option-page {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--fl-text);
+  background: var(--fl-ink);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.join-option-page *,
+
+.join-option-page *::before,
+.join-option-page *::after { box-sizing: border-box; }
+
+.join-option-page a { color: inherit; }
+.join-option-page main { overflow: clip; }
+
+.option-switcher {
+  width: min(var(--fl-max), calc(100% - 40px));
+  margin: 18px auto 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.option-switcher a {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--fl-line);
+  border-radius: 999px;
+  color: var(--fl-muted);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.option-switcher a:hover,
+.option-switcher a:focus-visible,
+.option-switcher a[aria-current="page"] {
+  outline: none;
+  border-color: var(--fl-green);
+  color: var(--fl-green);
+  background: rgba(50, 208, 17, 0.08);
+}
+
+.hero-title {
+  margin: 0;
+  color: var(--fl-text);
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(2.2rem, 5.8vw, 5.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.hero-title em {
+  color: var(--fl-green);
+  font-style: normal;
+}
+
+.hero-copy {
+  max-width: 650px;
+  margin: 0;
+  color: var(--fl-muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.photo-caption {
+  color: rgba(245, 247, 244, 0.72);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--fl-text);
+}
+
+.price strong {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.price span { color: var(--fl-muted); font-size: 0.9rem; }
+
+.benefit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.benefit-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  color: #d7ddd7;
+  font-size: 0.94rem;
+  line-height: 1.48;
+}
+
+.benefit-list li + li { margin-top: 0.7rem; }
+.benefit-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48rem;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--fl-green);
+  transform: rotate(45deg);
+}
+
+.benefit-list li.benefit-shared {
+  color: #e3c37a;
+}
+
+.benefit-list li.benefit-shared::before {
+  background: #d9b45b;
+  border-color: #d9b45b;
+}
+
+.benefit-legend {
+  margin-top: 1.1rem;
+}
+
+.tier-name {
+  margin: 0;
+  color: var(--fl-green-soft);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tier-cta,
+.primary-cta {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--fl-green);
+  border-radius: 11px;
+  color: #051005;
+  background: var(--fl-green);
+  text-decoration: none;
+  font-weight: 750;
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.tier-cta:hover,
+.primary-cta:hover { transform: translateY(-2px); background: #48e328; }
+.tier-cta:focus-visible,
+.primary-cta:focus-visible { outline: 3px solid rgba(50, 208, 17, 0.38); outline-offset: 3px; }
+
+.soft-launch-note {
+  margin: 0;
+  color: var(--fl-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* Option 1: Editorial strip */
+.editorial-shell {
+  width: min(var(--fl-max), calc(100% - 40px));
+  margin: 22px auto 80px;
+}
+
+.editorial-hero {
+  min-height: 660px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(370px, 0.75fr);
+  border: 1px solid var(--fl-line);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--fl-surface);
+}
+
+.editorial-photo {
+  position: relative;
+  min-height: 660px;
+  margin: 0;
+}
+
+.editorial-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.editorial-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 42%, rgba(7, 10, 8, 0.24) 100%);
+  pointer-events: none;
+}
+
+.editorial-photo figcaption {
+  position: absolute;
+  left: 18px;
+  bottom: 15px;
+  z-index: 1;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(7, 10, 8, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.editorial-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+  padding: clamp(2rem, 5vw, 5rem);
+}
+
+.editorial-copy .hero-title { font-size: clamp(2.25rem, 3.6vw, 3.6rem); }
+.editorial-copy .primary-cta { align-self: flex-start; }
+
+.editorial-pricing { margin-top: 22px; }
+.editorial-pricing-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 0 18px;
+}
+
+.editorial-pricing-header h2 {
+  margin: 0;
+  color: var(--fl-text);
+  font-size: clamp(1.55rem, 3vw, 2.65rem);
+}
+
+.editorial-pricing-header p { max-width: 500px; text-align: right; }
+
+.editorial-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--fl-line);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.editorial-tier {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  background: var(--fl-surface);
+}
+
+.editorial-tier + .editorial-tier { border-left: 1px solid var(--fl-line); }
+.editorial-tier:nth-child(2) { background: #101811; }
+.editorial-tier .tier-cta { margin-top: auto; }
+
+/* Option 2: Action center */
+.action-shell {
+  width: min(1240px, calc(100% - 40px));
+  margin: 22px auto 80px;
+}
+
+.action-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 0.78fr);
+  min-height: 520px;
+  border: 1px solid var(--fl-line);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--fl-surface);
+}
+
+.action-photo { position: relative; min-height: 520px; margin: 0; }
+.action-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 55% center; }
+.action-photo figcaption {
+  position: absolute;
+  left: 18px;
+  bottom: 15px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(7, 10, 8, 0.7);
+}
+
+.action-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 25px;
+  padding: clamp(2rem, 4.8vw, 4.4rem);
+}
+
+.action-intro .hero-title { font-size: clamp(2.1rem, 4.4vw, 4rem); }
+.action-intro .primary-cta { align-self: flex-start; }
+
+.action-pricing {
+  margin-top: 22px;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--fl-line);
+  border-radius: 24px;
+  background: #0a0e0b;
+}
+
+.action-pricing > h2 {
+  margin: 0 0 8px;
+  color: var(--fl-text);
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+}
+
+.action-pricing > .soft-launch-note { margin-bottom: 20px; }
+
+.action-tier {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.6fr) minmax(150px, 0.55fr) minmax(0, 1.55fr) minmax(150px, 0.55fr);
+  gap: 24px;
+  align-items: center;
+  min-height: 160px;
+  padding: 24px;
+  border-top: 1px solid var(--fl-line);
+}
+
+.action-tier:first-of-type { border-top: 0; }
+.action-tier .price strong { font-size: clamp(1.8rem, 3vw, 2.7rem); }
+.action-tier .benefit-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+.action-tier .benefit-list li + li { margin-top: 0; }
+.action-tier .tier-cta { width: 100%; }
+
+/* Option 3: Image-led overlap */
+.stage-shell { margin: 0 0 80px; }
+.stage-hero {
+  position: relative;
+  min-height: 820px;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.stage-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.stage-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 7, 5, 0.86) 0%, rgba(4, 7, 5, 0.54) 48%, rgba(4, 7, 5, 0.16) 78%),
+    linear-gradient(180deg, rgba(4, 7, 5, 0.06) 35%, #070a08 100%);
+}
+
+.stage-copy {
+  position: relative;
+  z-index: 1;
+  width: min(var(--fl-max), calc(100% - 40px));
+  margin: 0 auto;
+  padding: 88px 0 0;
+}
+
+.option-stage .hero-title {
+  max-width: 760px;
+  font-size: clamp(2rem, 3.6vw, 3.7rem);
+}
+
+.stage-copy .hero-copy { margin-top: 24px; color: rgba(255, 255, 255, 0.82); }
+.stage-copy .primary-cta { margin-top: 30px; }
+.stage-caption {
+  position: absolute;
+  right: max(20px, calc((100vw - var(--fl-max)) / 2));
+  top: 28px;
+  bottom: auto;
+  z-index: 2;
+}
+
+.stage-pricing {
+  position: relative;
+  z-index: 3;
+  width: min(var(--fl-max), calc(100% - 40px));
+  margin: -360px auto 0;
+}
+
+.stage-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stage-tier {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  padding: clamp(1.45rem, 3vw, 2.3rem);
+  border: 1px solid var(--fl-line);
+  border-radius: 22px;
+  background: rgba(11, 16, 12, 0.94);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.35);
+}
+
+.stage-tier:nth-child(2) { transform: translateY(-24px); border-color: rgba(50, 208, 17, 0.62); }
+.stage-tier .tier-cta { margin-top: auto; }
+.stage-note { margin-top: 12px; text-align: center; }
+
+@media (max-width: 1020px) {
+  .editorial-hero,
+  .action-hero { grid-template-columns: 1fr; }
+  .editorial-photo,
+  .action-photo { min-height: 440px; }
+  .editorial-copy,
+  .action-intro { padding: 2.3rem; }
+  .editorial-tier-grid,
+  .stage-tier-grid { grid-template-columns: 1fr; }
+  .editorial-tier { min-height: 0; }
+  .editorial-tier + .editorial-tier { border-left: 0; border-top: 1px solid var(--fl-line); }
+  .stage-tier { min-height: 0; }
+  .stage-tier:nth-child(2) { transform: none; }
+  .stage-pricing { margin-top: -90px; }
+  .action-tier {
+    grid-template-columns: minmax(100px, 0.6fr) minmax(140px, 0.55fr) minmax(0, 1.25fr);
+  }
+  .action-tier .tier-cta { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+  .option-switcher,
+  .editorial-shell,
+  .action-shell,
+  .stage-copy,
+  .stage-pricing { width: min(calc(100% - 24px), var(--fl-max)); }
+  .option-switcher { margin-top: 12px; }
+  .editorial-shell,
+  .action-shell { margin-top: 12px; }
+  .editorial-hero,
+  .action-hero { border-radius: 20px; }
+  .editorial-photo,
+  .action-photo { min-height: 330px; }
+  .editorial-copy,
+  .action-intro { padding: 1.6rem; }
+  .hero-title,
+  .editorial-copy .hero-title,
+  .action-intro .hero-title { font-size: clamp(1.85rem, 10vw, 3rem); }
+  .editorial-pricing-header { align-items: start; flex-direction: column; }
+  .editorial-pricing-header p { text-align: left; }
+  .editorial-tier-grid { border-radius: 18px; }
+  .action-pricing { padding: 1rem; }
+  .action-tier {
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    padding: 22px 4px;
+  }
+  .action-tier .benefit-list {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+  }
+  .action-tier .tier-cta { grid-column: 1 / -1; }
+  .stage-hero { min-height: 540px; }
+  .stage-copy { padding: 56px 0 96px; }
+  .option-stage .hero-title {
+    max-width: 100%;
+    font-size: clamp(1.8rem, 9.2vw, 2.35rem);
+    line-height: 1.16;
+  }
+  .stage-copy .hero-copy {
+    max-width: 100%;
+    margin-top: 18px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .stage-caption { right: 12px; top: auto; bottom: 68px; }
+  .stage-pricing { margin-top: -58px; }
+  .stage-tier-grid { gap: 12px; }
+  .stage-tier {
+    gap: 16px;
+    padding: 1.35rem;
+    border-radius: 18px;
+  }
+  .stage-tier .benefit-list li { font-size: 0.9rem; }
+  .stage-tier .benefit-list li + li { margin-top: 0.55rem; }
+  .price strong { font-size: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .join-option-page *,
+  .join-option-page *::before,
+  .join-option-page *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+<style>
+.sketch-note { max-width: var(--fl-max); margin: 14px auto 0; padding: 0 24px;
+  font: 11px/1.4 'JetBrains Mono', monospace; color: var(--fl-muted); }
+.sketch-note a { color: var(--fl-green-soft); }
+
+.corner-wrap { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 16px; align-items: start;
+  max-width: var(--fl-max); margin: 0 auto; }
+.pixel-corner { padding: 16px 15px; }
+.pixel-corner .tier-name { font-size: 10px; }
+.pixel-corner .price strong { font-size: 19px; }
+.pixel-corner .benefit-list li { font-size: 11.5px; }
+.pixel-corner .tier-cta { padding: 8px 10px; font-size: 10px; }
+.pixel-tag { margin: 10px 0 0; font: 8px/1.5 'Press Start 2P', monospace; color: var(--fl-green-soft); letter-spacing: .06em; }
+@media (max-width: 1099px) { .corner-wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="join-option-page option-stage amenity-variant-a amenity-fullscreen">
+<p class="sketch-note">Layout study — not linked from site navigation. <a href="/">freedomlab.nyc</a></p>
+<main class="stage-shell">
+    <section class="stage-pricing" id="membership-options" aria-label="Membership options">
+      <div class="corner-wrap">
+        <aside class="stage-tier pixel-corner">
+          <p class="tier-name">Pixel</p><div class="price"><strong>$25</strong><span>/ month</span></div>
+          <ul class="benefit-list"><li>Official membership / friend of the lab status</li><li>Member newsletter and Signal group chat</li><li>Monthly day pass (stackable, up to 3 days)</li></ul>
+          <a class="tier-cta" href="/join/apply/?tier=pixel&amp;source=apply" aria-label="Apply for Pixel">Apply</a>
+                  <p class="pixel-tag">Digital membership</p>
+        </aside>
+        <div class="stage-tier-grid">
+          <article class="stage-tier">
+          <p class="tier-name">Spark</p><div class="price"><strong>$100</strong><span>/ month</span></div>
+          <ul class="benefit-list"><li>Two coworking days each week</li><li class="benefit-shared">Early access to all events</li><li class="benefit-shared">50% off paid events</li><li class="benefit-shared">Member-only events and workshops</li><li class="benefit-shared">Guest privileges</li></ul>
+          <a class="tier-cta" href="/join/apply/?tier=sparkmaker&amp;source=apply" aria-label="Apply for Spark">Apply</a>
+        </article>
+          <article class="stage-tier">
+          <p class="tier-name">Torch</p><div class="price"><strong>$250</strong><span>/ month</span></div>
+          <ul class="benefit-list"><li class="benefit-shared">Early access to all events</li><li class="benefit-shared">50% off paid events</li><li class="benefit-shared">Member-only events and workshops</li><li class="benefit-shared">Guest privileges</li><li class="benefit-shared">24/7 access</li></ul>
+          <a class="tier-cta" href="/join/apply/?tier=torchbearer&amp;source=apply" aria-label="Apply for Torch">Apply</a>
+        </article>
+          <article class="stage-tier">
+          <p class="tier-name">Fire</p><div class="price"><strong>$400</strong><span>/ month</span></div>
+          <ul class="benefit-list"><li>Free access to all events</li><li>Mail handling</li><li class="benefit-shared">Early access to all events</li><li class="benefit-shared">Member-only events and workshops</li><li class="benefit-shared">Guest privileges</li><li class="benefit-shared">24/7 access</li></ul>
+          <a class="tier-cta" href="/join/apply/?tier=flamekeeper&amp;source=apply" aria-label="Apply for Fire">Apply</a>
+        </article>
+        </div>
+      </div>
+      <p class="soft-launch-note stage-note benefit-legend">Gold bullets mark benefits included in more than one tier.</p>
+      <p class="soft-launch-note stage-note">Apply to be a founding member. Founding prices will be grandfathered in.</p>
+    </section>
+</main>
+</body></html>
