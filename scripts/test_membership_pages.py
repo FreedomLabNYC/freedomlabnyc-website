@@ -1,5 +1,6 @@
 """Run after scripts/build-site.py."""
 from pathlib import Path
+import hashlib
 import json
 import re
 import unittest
@@ -25,6 +26,16 @@ class MembershipPages(unittest.TestCase):
         for slug in ('pixel', 'sparkmaker', 'torchbearer', 'flamekeeper'):
             self.assertIn(f'/join/apply/?tier={slug}', body)
         self.assertNotIn('membership-deposit.js', body)
+
+    def test_membership_config_is_cache_busted(self):
+        """Pages must load the generated config with its content-hash version,
+        so a stale cached config can never break tier preselection."""
+        config = (SITE / 'js/membership-config.js').read_text()
+        version = hashlib.sha256(config.encode()).hexdigest()[:10]
+        for rel in ('join/apply/index.html', 'join/index.html'):
+            body = (SITE / rel).read_text()
+            self.assertIn(f'/js/membership-config.js?v={version}', body, rel)
+            self.assertNotIn('/js/membership-config.js"', body, rel)
 
     def test_deposits_private(self):
         body = (SITE / 'join/index.html').read_text()

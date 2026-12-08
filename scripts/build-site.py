@@ -5,6 +5,7 @@ from __future__ import annotations
 from membership_pages import client_config, render_landing, tier_options
 
 import argparse
+import hashlib
 import re
 import shutil
 import subprocess
@@ -69,11 +70,18 @@ def render_nav(partial: str, route: str) -> str:
     return NAV_LINK.sub(render_link, partial).rstrip()
 
 
-def compile_html(text: str, rel: str, nav: str, footer: str) -> tuple[str, int, int]:
+CONFIG_SRC = re.compile(r'(src=["\']/js/membership-config\.js)(["\'])')
+
+
+def compile_html(text: str, rel: str, nav: str, footer: str, config_version: str = "") -> tuple[str, int, int]:
     if rel in ("apply/index.html", "join/index.html"):
         text = text.replace("<!-- membership:landing -->", render_landing(rel == "join/index.html"))
     if rel == "join/apply/index.html":
         text = text.replace("<!-- membership:options -->", tier_options())
+    if config_version:
+        # Cache-bust the generated membership config so browsers never run a
+        # stale copy after a price/tier change.
+        text = CONFIG_SRC.sub(rf"\g<1>?v={config_version}\g<2>", text)
     route = route_for(rel)
     compiled, nav_count = NAV_PLACEHOLDER.subn(render_nav(nav, route), text)
     compiled, footer_count = FOOTER_PLACEHOLDER.subn(footer.rstrip(), compiled)
@@ -90,6 +98,8 @@ def build(output: Path) -> tuple[int, int, int]:
     candidate.mkdir(parents=True)
 
     copied = nav_pages = footer_pages = 0
+    config = client_config()
+    config_version = hashlib.sha256(config.encode()).hexdigest()[:10]
     for rel in tracked_files():
         if not is_deployable(rel):
             continue
@@ -99,7 +109,7 @@ def build(output: Path) -> tuple[int, int, int]:
         destination = candidate / rel
         destination.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix.lower() == ".html":
-            text, nav_count, footer_count = compile_html(source.read_text(), rel, nav, footer)
+            text, nav_count, footer_count = compile_html(source.read_text(), rel, nav, footer, config_version)
             destination.write_text(text)
             nav_pages += nav_count
             footer_pages += footer_count
@@ -107,7 +117,7 @@ def build(output: Path) -> tuple[int, int, int]:
             shutil.copy2(source, destination)
         copied += 1
 
-    (candidate / "js/membership-config.js").write_text(client_config())
+    (candidate / "js/membership-config.js").write_text(config)
     copied += 1
     shutil.rmtree(output, ignore_errors=True)
     candidate.replace(output)
