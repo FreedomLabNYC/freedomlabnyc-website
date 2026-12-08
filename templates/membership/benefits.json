@@ -1,9 +1,9 @@
 [
   {"benefit": "Early access to all events", "tiers": ["sparkmaker", "torchbearer", "flamekeeper"]},
-  {"benefit": "50% off paid events", "tiers": ["sparkmaker", "torchbearer"]},
+  {"benefit": "50% off paid events", "tiers": ["sparkmaker", "torchbearer"], "shared_color": false},
   {"benefit": "Member-only events and workshops", "tiers": ["sparkmaker", "torchbearer", "flamekeeper"]},
   {"benefit": "Guest privileges", "tiers": ["sparkmaker", "torchbearer", "flamekeeper"]},
-  {"benefit": "24/7 access", "tiers": ["torchbearer", "flamekeeper"]},
+  {"benefit": "24/7 access", "tiers": ["torchbearer", "flamekeeper"], "pin": "top"},
   {"benefit": "Two coworking days each week", "tiers": ["sparkmaker"]},
   {"benefit": "Free access to all events", "tiers": ["flamekeeper"]},
   {"benefit": "Mail handling", "tiers": ["flamekeeper"]},

@@ -1,5 +1,7 @@
 """Run after scripts/build-site.py."""
 from pathlib import Path
+import json
+import re
 import unittest
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
@@ -30,21 +32,65 @@ class MembershipPages(unittest.TestCase):
         self.assertEqual(body.count('data-deposit-tier='), 4)
         self.assertNotIn('freedomlab.nyc/join/</loc>', (SITE/'sitemap.xml').read_text())
 
-    def test_shared_benefits_marked_and_ordered(self):
+    def test_benefit_order_and_colors(self):
+        """Deterministic matrix rules rendered: pinned benefits first, then
+        tier uniques, then other shared benefits. Gold = the same privilege
+        across multiple tiers; discounts and tier-specific perks stay white."""
         body = (SITE / 'apply/index.html').read_text()
-        for benefit in ('50% off paid events', 'Member-only events and workshops', 'Guest privileges'):
+        expected = {
+            'Spark': ['Two coworking days each week',
+                      'Early access to all events',
+                      '50% off paid events',
+                      'Member-only events and workshops',
+                      'Guest privileges'],
+            'Torch': ['24/7 access',
+                      'Early access to all events',
+                      '50% off paid events',
+                      'Member-only events and workshops',
+                      'Guest privileges'],
+            'Fire': ['24/7 access',
+                     'Free access to all events',
+                     'Mail handling',
+                     'Early access to all events',
+                     'Member-only events and workshops',
+                     'Guest privileges'],
+            'Pixel': ['Access to member group chat',
+                      'Access to member-only events',
+                      'Monthly day pass (stackable for up to 3 days)'],
+        }
+        for name, want in expected.items():
+            segment = body.split(f'>{name}</p>', 1)[1].split('</ul>', 1)[0]
+            got = re.findall(r'<li(?: class="[^"]*")?>(.*?)</li>', segment)
+            self.assertEqual(got, want, f'{name} benefit order')
+        for benefit in ('Early access to all events', 'Member-only events and workshops',
+                        'Guest privileges', '24/7 access'):
             self.assertIn(f'<li class="benefit-shared">{benefit}</li>', body)
-        self.assertIn('<li>Two coworking days each week</li>', body)
-        self.assertIn('<li>Access to member group chat</li>', body)
-        # Unshared benefits sit above every shared one on the Fire card.
-        fire = body.split('Fire</p>', 1)[1].split('</article>', 1)[0]
-        self.assertLess(fire.index('Free access to all events'), fire.index('benefit-shared'))
-        self.assertLess(fire.index('Mail handling'), fire.index('benefit-shared'))
-        self.assertNotIn('Gold bullets mark benefits', body)
-        self.assertIn('Founding membership is open', body)
+        self.assertIn('<li>50% off paid events</li>', body)
+        self.assertNotIn('Gold bullets', body)
+        self.assertNotIn('t-shirt', body)
         self.assertEqual(body.count('class="stage-tier"'), 3)
         self.assertIn('class="pixel-row"', body)
-        self.assertNotIn('t-shirt', body)
+        self.assertIn('Founding membership is open', body)
+
+    def test_matrix_schema(self):
+        """Guardrail for hand edits to the privilege matrix."""
+        root = Path(__file__).resolve().parents[1]
+        slugs = {t['slug'] for t in json.loads((root / 'templates/membership/tiers.json').read_text())}
+        rows = json.loads((root / 'templates/membership/benefits.json').read_text())
+        names = [r['benefit'] for r in rows]
+        self.assertEqual(len(names), len(set(names)), 'duplicate benefit rows')
+        for row in rows:
+            self.assertTrue(str(row['benefit']).strip())
+            self.assertTrue(row['tiers'])
+            self.assertLessEqual(set(row['tiers']), slugs, row['benefit'])
+            self.assertIn(set(row), ({'benefit', 'tiers'}, {'benefit', 'tiers', 'pin'},
+                                     {'benefit', 'tiers', 'shared_color'},
+                                     {'benefit', 'tiers', 'pin', 'shared_color'}),
+                          f"unexpected keys in {row['benefit']!r}")
+            if 'pin' in row:
+                self.assertEqual(row['pin'], 'top')
+            if 'shared_color' in row:
+                self.assertIn(row['shared_color'], (True, False))
 
     def test_cancellation_terms(self):
         for route in ('join', 'join/confirmation'):

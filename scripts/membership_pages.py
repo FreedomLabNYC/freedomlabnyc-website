@@ -29,15 +29,21 @@ def sprite(key):
 
 
 def shared_benefits():
-    """Benefits offered by more than one tier, for cross-tier color coding."""
-    return {b['benefit'] for b in BENEFITS if len(b['tiers']) > 1}
+    """Benefits rendered gold: offered by more than one tier at the same
+    terms, and not marked shared_color=False (discounts and tier-specific
+    perks stay white even when they appear on several tiers)."""
+    return {b['benefit'] for b in BENEFITS
+            if len(b['tiers']) > 1 and b.get('shared_color', True)}
 
 
 def tier_benefits(slug):
-    """A tier's benefits: unshared ones first, matrix order within each group."""
+    """Deterministic card order: pinned benefits first (matrix order),
+    then tier-unique benefits, then remaining shared benefits."""
     shared = shared_benefits()
     mine = [b['benefit'] for b in BENEFITS if slug in b['tiers']]
-    return [b for b in mine if b not in shared] + [b for b in mine if b in shared]
+    pinned = [b['benefit'] for b in BENEFITS if slug in b['tiers'] and b.get('pin') == 'top']
+    rest = [b for b in mine if b not in pinned]
+    return pinned + [b for b in rest if b not in shared] + [b for b in rest if b in shared]
 
 
 def tier_options():
