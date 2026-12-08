@@ -1,5 +1,4 @@
 """Render both membership routes and their shared browser configuration."""
-from collections import Counter
 from html import escape
 import json
 from pathlib import Path
@@ -7,13 +6,20 @@ from string import Template
 
 DIRECTORY = Path(__file__).resolve().parents[1] / 'templates/membership'
 TIERS = json.loads((DIRECTORY / 'tiers.json').read_text())
+BENEFITS = json.loads((DIRECTORY / 'benefits.json').read_text())
 API_ORIGIN = 'https://api.freedomlab.nyc'
 
 
 def shared_benefits():
     """Benefits offered by more than one tier, for cross-tier color coding."""
-    counts = Counter(b for t in TIERS for b in set(t['benefits']))
-    return {b for b, n in counts.items() if n > 1}
+    return {b['benefit'] for b in BENEFITS if len(b['tiers']) > 1}
+
+
+def tier_benefits(slug):
+    """A tier's benefits: unshared ones first, matrix order within each group."""
+    shared = shared_benefits()
+    mine = [b['benefit'] for b in BENEFITS if slug in b['tiers']]
+    return [b for b in mine if b not in shared] + [b for b in mine if b in shared]
 
 
 def tier_options():
@@ -39,7 +45,7 @@ def render_landing(deposit):
         shared = shared_benefits()
         benefits = ''.join(
             f'<li class="benefit-shared">{escape(b)}</li>' if b in shared else f'<li>{escape(b)}</li>'
-            for b in tier['benefits']
+            for b in tier_benefits(slug)
         )
         cards.append(card.substitute(name=name, monthly=monthly, benefits=benefits, action=action))
     return Template((DIRECTORY / 'landing.tmpl').read_text()).substitute(

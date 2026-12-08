@@ -41,6 +41,7 @@ class MembershipPages(unittest.TestCase):
         self.assertLess(fire.index('Free access to all events'), fire.index('benefit-shared'))
         self.assertLess(fire.index('Mail handling'), fire.index('benefit-shared'))
         self.assertIn('Gold bullets mark benefits included in more than one tier.', body)
+        self.assertNotIn('t-shirt', body)
 
     def test_cancellation_terms(self):
         for route in ('join', 'join/confirmation'):
