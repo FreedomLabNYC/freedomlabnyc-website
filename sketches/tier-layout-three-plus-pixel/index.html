@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply for Freedom Lab NYC's invitation-only membership soft launch in Flatiron.">
+  <title>Layout study C: Three + Pixel row — Apply | Freedom Lab NYC</title>
+  <link rel="canonical" href="https://freedomlab.nyc/apply/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preload" href="/static/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/img/join-flatiron/lounge.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/css/styles.css?v=footer-icon-tone-1">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/join-options.css?v=pixel-tier-1">
+  <link rel="stylesheet" href="/css/join-amenity-options.css?v=6">
+  <meta property="og:type" content="website"><meta property="og:title" content="Apply for Freedom Lab membership"><meta property="og:description" content="Apply for Freedom Lab NYC's invitation-only membership soft launch in Flatiron."><meta property="og:image" content="https://freedomlab.nyc/static/img/FL%20Signature%20Rectangular2.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Apply for Freedom Lab membership"><meta name="twitter:description" content="Apply for Freedom Lab NYC's invitation-only membership soft launch in Flatiron."><meta name="twitter:image" content="https://freedomlab.nyc/static/img/FL%20Signature%20Rectangular2.png">
+
+<style>
+/* Three workspace tiers (Torch centred and raised), Pixel as a pass row underneath */
+@media (min-width: 1021px) { .stage-tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1020px) { .stage-tier-grid { grid-template-columns: 1fr; } }
+.stage-tier { position: relative; }
+.stage-tier .tier-sprite { position: absolute; top: clamp(1.2rem, 2.6vw, 2rem); right: clamp(1.2rem, 2.6vw, 2rem); width: 44px; height: 54px; image-rendering: pixelated; filter: drop-shadow(0 0 14px rgba(255, 138, 31, 0.28)); }
+.stage-tier .tier-name, .stage-tier .price { padding-right: 60px; }
+.pixel-row { position: relative; margin-top: 40px; display: grid; grid-template-columns: auto minmax(150px, auto) minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 22px 30px; border: 1px dashed rgba(50, 208, 17, 0.55); border-radius: 22px; background: linear-gradient(90deg, rgba(50, 208, 17, 0.10), rgba(11, 16, 12, 0.94) 60%); backdrop-filter: blur(16px); box-shadow: 0 22px 70px rgba(0, 0, 0, 0.35); }
+.pixel-row .tier-sprite { width: 48px; height: 59px; image-rendering: pixelated; filter: drop-shadow(0 0 14px rgba(50, 208, 17, 0.35)); }
+.pixel-row .price strong { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+.pixel-row .pixel-pitch { margin: 6px 0 0; color: var(--fl-muted); font-size: 0.9rem; }
+.pixel-row .benefit-list { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.pixel-row .benefit-list li + li { margin-top: 0; }
+.pixel-row .tier-cta { padding: 0 22px; white-space: nowrap; }
+@media (max-width: 1020px) { .pixel-row { grid-template-columns: auto minmax(0, 1fr); } .pixel-row .benefit-list, .pixel-row .tier-cta { grid-column: 1 / -1; } }
+@media (max-width: 720px) { .pixel-row { gap: 16px; padding: 1.35rem; border-radius: 18px; margin-top: 24px; } .pixel-row .benefit-list { display: block; } .pixel-row .benefit-list li + li { margin-top: 0.55rem; } }
+</style>
+
+<meta name="robots" content="noindex, nofollow">
+<style>
+.study-badge { position: fixed; bottom: 14px; right: 14px; z-index: 50;
+  font: 9px/1.6 'Press Start 2P', monospace; color: #070a08; background: #9df38b;
+  padding: 7px 10px; border-radius: 6px; letter-spacing: .04em; }
+</style>
+</head>
+<body class="join-option-page option-stage amenity-variant-a amenity-fullscreen"><p class="study-badge">LAYOUT STUDY C</p>
+
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+<header class="site-nav-header" data-shared-navigation>
+    <a href="/" class="logo" aria-label="Freedom Lab NYC home">
+        <picture>
+            <source srcset="/static/img/FLNYC 2LINE+LOGO.webp" type="image/webp">
+            <img src="/static/img/FLNYC 2LINE+LOGO.png" alt="Freedom Lab NYC" class="logo-wide" width="869" height="494">
+        </picture>
+    </a>
+    <nav class="nav-menu" id="navMenu" aria-label="Primary">
+        <a href="/classes-events/" class="nav-link" data-nav-key="classes-events">Classes &amp; Events</a>
+        <a href="/resources/" class="nav-link" data-nav-key="resources">Resources</a>
+        <a href="/contact/" class="nav-link" data-nav-key="contact">Contact</a>
+        <a href="/donate/" class="nav-link" data-nav-key="donate">Donate</a>
+        <a href="/apply/" class="nav-btn active" data-nav-key="apply" aria-current="page">Apply</a>
+    </nav>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="navMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+<noscript>
+    <style>
+        @media (max-width: 768px) {
+            .mobile-overlay { display: none !important; }
+            .site-nav-header {
+                height: auto !important;
+                min-height: 76px;
+                flex-wrap: wrap;
+                padding-bottom: 12px !important;
+            }
+            .site-nav-header .hamburger { display: none !important; }
+            .site-nav-header .nav-menu {
+                position: static !important;
+                order: 3;
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100% !important;
+                height: auto !important;
+                margin: 8px 0 0 !important;
+                padding: 0 !important;
+                gap: 4px 8px !important;
+                transform: none !important;
+                visibility: visible !important;
+                background: transparent !important;
+                border: 0 !important;
+            }
+            .site-nav-header .nav-link,
+            .site-nav-header .nav-btn {
+                justify-content: center;
+                width: 100%;
+                min-height: 44px;
+                margin: 0 !important;
+                padding: 8px !important;
+                border-bottom: 1px solid var(--border);
+                text-align: center;
+            }
+            .site-nav-header .nav-btn {
+                grid-column: 1 / -1;
+                justify-self: center;
+                max-width: 180px;
+                border-bottom: 0;
+            }
+        }
+    </style>
+</noscript>
+  <script src="/js/nav.js?v=build-partials-1"></script>
+
+
+    <main class="stage-shell">
+    <section class="stage-hero" aria-labelledby="page-title">
+      <img src="/static/img/join-flatiron/lounge.webp" alt="Bright shared lounge at the Flatiron workspace" width="1424" height="949" fetchpriority="high">
+      <div class="stage-copy">
+        <h1 class="hero-title" id="page-title">A home for <em>freedom tech.</em></h1>
+        <p class="hero-copy">Work, meet, teach, and build alongside the Freedom Lab community in Flatiron.</p>
+      </div>
+      <p class="photo-caption stage-caption">Flatiron workspace</p>
+    </section>
+
+    <section class="stage-pricing" id="membership-options" aria-label="Membership options">
+      <div class="stage-tier-grid">
+        <article class="stage-tier">
+          <svg class="tier-sprite" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="4" y="1" width="1.02" height="1.02" fill="#ffd23f"/><rect x="1" y="2" width="1.02" height="1.02" fill="#fff1a6"/><rect x="4" y="2" width="1.02" height="1.02" fill="#ffd23f"/><rect x="7" y="2" width="1.02" height="1.02" fill="#fff1a6"/><rect x="2" y="3" width="1.02" height="1.02" fill="#fff1a6"/><rect x="4" y="3" width="1.02" height="1.02" fill="#ffd23f"/><rect x="6" y="3" width="1.02" height="1.02" fill="#fff1a6"/><rect x="3" y="4" width="1.02" height="1.02" fill="#ffd23f"/><rect x="4" y="4" width="1.02" height="1.02" fill="#fff6d6"/><rect x="5" y="4" width="1.02" height="1.02" fill="#ffd23f"/><rect x="0" y="5" width="1.02" height="1.02" fill="#ffd23f"/><rect x="1" y="5" width="1.02" height="1.02" fill="#ffd23f"/><rect x="2" y="5" width="1.02" height="1.02" fill="#ffd23f"/><rect x="3" y="5" width="1.02" height="1.02" fill="#fff6d6"/><rect x="4" y="5" width="1.02" height="1.02" fill="#fff6d6"/><rect x="5" y="5" width="1.02" height="1.02" fill="#fff6d6"/><rect x="6" y="5" width="1.02" height="1.02" fill="#ffd23f"/><rect x="7" y="5" width="1.02" height="1.02" fill="#ffd23f"/><rect x="8" y="5" width="1.02" height="1.02" fill="#ffd23f"/><rect x="3" y="6" width="1.02" height="1.02" fill="#ffd23f"/><rect x="4" y="6" width="1.02" height="1.02" fill="#fff6d6"/><rect x="5" y="6" width="1.02" height="1.02" fill="#ffd23f"/><rect x="2" y="7" width="1.02" height="1.02" fill="#fff1a6"/><rect x="4" y="7" width="1.02" height="1.02" fill="#ffd23f"/><rect x="6" y="7" width="1.02" height="1.02" fill="#fff1a6"/><rect x="1" y="8" width="1.02" height="1.02" fill="#fff1a6"/><rect x="4" y="8" width="1.02" height="1.02" fill="#ffd23f"/><rect x="7" y="8" width="1.02" height="1.02" fill="#fff1a6"/><rect x="4" y="9" width="1.02" height="1.02" fill="#ffd23f"/></svg>
+          <p class="tier-name">Spark</p><div class="price"><strong>$100</strong><span>/ month</span></div>
+          <ul class="benefit-list"><li>Two coworking days each week</li><li class="benefit-shared">Early access to all events</li><li class="benefit-shared">50% off paid events</li><li class="benefit-shared">Member-only events and workshops</li><li class="benefit-shared">Guest privileges</li></ul>
+          <a class="tier-cta" href="/join/apply/?tier=sparkmaker&amp;source=apply" aria-label="Apply for Spark">Apply</a>
+        </article>
+        <article class="stage-tier">
+          <svg class="tier-sprite" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="4" y="0" width="1.02" height="1.02" fill="#ffd23f"/><rect x="3" y="1" width="1.02" height="1.02" fill="#ffd23f"/><rect x="4" y="1" width="1.02" height="1.02" fill="#fff1a6"/><rect x="5" y="1" width="1.02" height="1.02" fill="#ffd23f"/><rect x="2" y="2" width="1.02" height="1.02" fill="#ffd23f"/><rect x="3" y="2" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="4" y="2" width="1.02" height="1.02" fill="#fff6d6"/><rect x="5" y="2" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="6" y="2" width="1.02" height="1.02" fill="#ffd23f"/><rect x="2" y="3" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="3" y="3" width="1.02" height="1.02" fill="#ffd23f"/><rect x="4" y="3" width="1.02" height="1.02" fill="#fff6d6"/><rect x="5" y="3" width="1.02" height="1.02" fill="#ffd23f"/><rect x="6" y="3" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="2" y="4" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="3" y="4" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="4" y="4" width="1.02" height="1.02" fill="#ffd23f"/><rect x="5" y="4" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="6" y="4" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="3" y="5" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="4" y="5" width="1.02" height="1.02" fill="#e2401c"/><rect x="5" y="5" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="2" y="6" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="3" y="6" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="4" y="6" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="5" y="6" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="6" y="6" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="3" y="7" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="4" y="7" width="1.02" height="1.02" fill="#5a4029"/><rect x="5" y="7" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="3" y="8" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="4" y="8" width="1.02" height="1.02" fill="#5a4029"/><rect x="5" y="8" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="3" y="9" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="4" y="9" width="1.02" height="1.02" fill="#5a4029"/><rect x="5" y="9" width="1.02" height="1.02" fill="#7a5a3a"/><rect x="3" y="10" width="1.02" height="1.02" fill="#5a4029"/><rect x="4" y="10" width="1.02" height="1.02" fill="#5a4029"/><rect x="5" y="10" width="1.02" height="1.02" fill="#5a4029"/></svg>
+          <p class="tier-name">Torch</p><div class="price"><strong>$250</strong><span>/ month</span></div>
+          <ul class="benefit-list"><li class="benefit-shared">Early access to all events</li><li class="benefit-shared">50% off paid events</li><li class="benefit-shared">Member-only events and workshops</li><li class="benefit-shared">Guest privileges</li><li class="benefit-shared">24/7 access</li></ul>
+          <a class="tier-cta" href="/join/apply/?tier=torchbearer&amp;source=apply" aria-label="Apply for Torch">Apply</a>
+        </article>
+        <article class="stage-tier">
+          <svg class="tier-sprite" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="4" y="0" width="1.02" height="1.02" fill="#e2401c"/><rect x="3" y="1" width="1.02" height="1.02" fill="#e2401c"/><rect x="4" y="1" width="1.02" height="1.02" fill="#e2401c"/><rect x="7" y="1" width="1.02" height="1.02" fill="#e2401c"/><rect x="2" y="2" width="1.02" height="1.02" fill="#e2401c"/><rect x="3" y="2" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="4" y="2" width="1.02" height="1.02" fill="#e2401c"/><rect x="6" y="2" width="1.02" height="1.02" fill="#e2401c"/><rect x="7" y="2" width="1.02" height="1.02" fill="#e2401c"/><rect x="1" y="3" width="1.02" height="1.02" fill="#e2401c"/><rect x="2" y="3" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="3" y="3" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="4" y="3" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="5" y="3" width="1.02" height="1.02" fill="#e2401c"/><rect x="6" y="3" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="7" y="3" width="1.02" height="1.02" fill="#e2401c"/><rect x="1" y="4" width="1.02" height="1.02" fill="#e2401c"/><rect x="2" y="4" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="3" y="4" width="1.02" height="1.02" fill="#ffd23f"/><rect x="4" y="4" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="5" y="4" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="6" y="4" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="7" y="4" width="1.02" height="1.02" fill="#e2401c"/><rect x="0" y="5" width="1.02" height="1.02" fill="#e2401c"/><rect x="1" y="5" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="2" y="5" width="1.02" height="1.02" fill="#ffd23f"/><rect x="3" y="5" width="1.02" height="1.02" fill="#ffd23f"/><rect x="4" y="5" width="1.02" height="1.02" fill="#fff1a6"/><rect x="5" y="5" width="1.02" height="1.02" fill="#ffd23f"/><rect x="6" y="5" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="7" y="5" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="8" y="5" width="1.02" height="1.02" fill="#e2401c"/><rect x="0" y="6" width="1.02" height="1.02" fill="#e2401c"/><rect x="1" y="6" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="2" y="6" width="1.02" height="1.02" fill="#ffd23f"/><rect x="3" y="6" width="1.02" height="1.02" fill="#fff1a6"/><rect x="4" y="6" width="1.02" height="1.02" fill="#fff6d6"/><rect x="5" y="6" width="1.02" height="1.02" fill="#fff1a6"/><rect x="6" y="6" width="1.02" height="1.02" fill="#ffd23f"/><rect x="7" y="6" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="8" y="6" width="1.02" height="1.02" fill="#e2401c"/><rect x="0" y="7" width="1.02" height="1.02" fill="#e2401c"/><rect x="1" y="7" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="2" y="7" width="1.02" height="1.02" fill="#ffd23f"/><rect x="3" y="7" width="1.02" height="1.02" fill="#ffd23f"/><rect x="4" y="7" width="1.02" height="1.02" fill="#fff6d6"/><rect x="5" y="7" width="1.02" height="1.02" fill="#ffd23f"/><rect x="6" y="7" width="1.02" height="1.02" fill="#ffd23f"/><rect x="7" y="7" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="8" y="7" width="1.02" height="1.02" fill="#e2401c"/><rect x="1" y="8" width="1.02" height="1.02" fill="#e2401c"/><rect x="2" y="8" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="3" y="8" width="1.02" height="1.02" fill="#ffd23f"/><rect x="4" y="8" width="1.02" height="1.02" fill="#fff1a6"/><rect x="5" y="8" width="1.02" height="1.02" fill="#ffd23f"/><rect x="6" y="8" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="7" y="8" width="1.02" height="1.02" fill="#e2401c"/><rect x="2" y="9" width="1.02" height="1.02" fill="#e2401c"/><rect x="3" y="9" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="4" y="9" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="5" y="9" width="1.02" height="1.02" fill="#ff8a1f"/><rect x="6" y="9" width="1.02" height="1.02" fill="#e2401c"/><rect x="3" y="10" width="1.02" height="1.02" fill="#e2401c"/><rect x="4" y="10" width="1.02" height="1.02" fill="#e2401c"/><rect x="5" y="10" width="1.02" height="1.02" fill="#e2401c"/></svg>
+          <p class="tier-name">Fire</p><div class="price"><strong>$400</strong><span>/ month</span></div>
+          <ul class="benefit-list"><li>Free access to all events</li><li>Mail handling</li><li class="benefit-shared">Early access to all events</li><li class="benefit-shared">Member-only events and workshops</li><li class="benefit-shared">Guest privileges</li><li class="benefit-shared">24/7 access</li></ul>
+          <a class="tier-cta" href="/join/apply/?tier=flamekeeper&amp;source=apply" aria-label="Apply for Fire">Apply</a>
+        </article>
+      </div>
+      <aside class="pixel-row" aria-label="Pixel membership">
+        <svg class="tier-sprite" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="3" width="1.02" height="1.02" fill="#32d011"/><rect x="3" y="3" width="1.02" height="1.02" fill="#32d011"/><rect x="4" y="3" width="1.02" height="1.02" fill="#32d011"/><rect x="5" y="3" width="1.02" height="1.02" fill="#32d011"/><rect x="6" y="3" width="1.02" height="1.02" fill="#32d011"/><rect x="2" y="4" width="1.02" height="1.02" fill="#32d011"/><rect x="3" y="4" width="1.02" height="1.02" fill="#fff6d6"/><rect x="4" y="4" width="1.02" height="1.02" fill="#fff6d6"/><rect x="5" y="4" width="1.02" height="1.02" fill="#32d011"/><rect x="6" y="4" width="1.02" height="1.02" fill="#32d011"/><rect x="2" y="5" width="1.02" height="1.02" fill="#32d011"/><rect x="3" y="5" width="1.02" height="1.02" fill="#fff6d6"/><rect x="4" y="5" width="1.02" height="1.02" fill="#32d011"/><rect x="5" y="5" width="1.02" height="1.02" fill="#32d011"/><rect x="6" y="5" width="1.02" height="1.02" fill="#32d011"/><rect x="2" y="6" width="1.02" height="1.02" fill="#32d011"/><rect x="3" y="6" width="1.02" height="1.02" fill="#32d011"/><rect x="4" y="6" width="1.02" height="1.02" fill="#32d011"/><rect x="5" y="6" width="1.02" height="1.02" fill="#32d011"/><rect x="6" y="6" width="1.02" height="1.02" fill="#1f8f0a"/><rect x="2" y="7" width="1.02" height="1.02" fill="#32d011"/><rect x="3" y="7" width="1.02" height="1.02" fill="#32d011"/><rect x="4" y="7" width="1.02" height="1.02" fill="#32d011"/><rect x="5" y="7" width="1.02" height="1.02" fill="#1f8f0a"/><rect x="6" y="7" width="1.02" height="1.02" fill="#1f8f0a"/></svg>
+        <div><p class="tier-name">Pixel</p><div class="price"><strong>$25</strong><span>/ month</span></div><p class="pixel-pitch">Not ready for a desk? Back the lab and stay close.</p></div>
+        <ul class="benefit-list"><li>Official membership / friend of the lab status</li><li>Member newsletter and Signal group chat</li><li>Monthly day pass (stackable, up to 3 days)</li></ul>
+        <a class="tier-cta" href="/join/apply/?tier=pixel&amp;source=apply" aria-label="Apply for Pixel">Apply</a>
+      </aside>
+      <p class="soft-launch-note stage-note benefit-legend">Gold bullets mark benefits included in more than one tier.</p>
+      <p class="soft-launch-note stage-note">Apply to be a founding member. Founding prices will be grandfathered in.</p>
+    </section>
+
+    <section class="member-amenities" id="amenities" aria-labelledby="amenities-title">
+      <h2 id="amenities-title">Amenities</h2>
+      <p class="amenity-subtitle">We are hosted in an office building that provides the following amenities:</p>
+      <svg class="amenity-symbols" aria-hidden="true"><symbol id="icon-staff" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8.5" r="2.5"/><path d="M2.5 21c.5-4.4 2.3-6.5 5.5-6.5s5 2.1 5.5 6.5M13.5 15.5c.9-.7 2-1 3.3-1 2.8.2 4.2 2.3 4.7 6.5"/></symbol><symbol id="icon-refreshments" viewBox="0 0 24 24"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5c0 1.3 1 1.5 1 2.7M12 3.5c0 1.3 1 1.5 1 2.7"/></symbol><symbol id="icon-technology" viewBox="0 0 24 24"><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M7 17h.01M11 17h.01M6 10a9 9 0 0 1 12 0M9 12a4.8 4.8 0 0 1 6 0"/></symbol><symbol id="icon-facility" viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14M8 10h2m4 0h2m-8 4h2m4 0h2M8 21v-4h8v4"/></symbol><symbol id="icon-open" viewBox="0 0 24 24"><circle cx="10" cy="12" r="8"/><path d="M10 7v5l3 2M18 4h3v16h-3"/></symbol></svg>
+      <div class="amenity-modules">
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-open"/></svg><h3>24/7 Access</h3><p>Building access, heating, and air conditioning are available around the clock.</p><span class="amenity-qualifier">Full-time members</span></article>
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-staff"/></svg><h3>Building staff</h3><p>Reception, IT, and management staff are on site to keep the workday running smoothly.</p></article>
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-refreshments"/></svg><h3>Refreshments</h3><p>Fresh coffee, fruit-infused water, seltzer on tap, and a stocked wine bar are available.</p></article>
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-technology"/></svg><h3>Technology</h3><p>Redundant fiber and building-wide Wi-Fi include dedicated bandwidth and secure network options.</p></article>
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-facility"/></svg><h3>Facility Services</h3><p>An attended lobby, café, lounges, housekeeping, and maintenance keep the space ready to use.</p></article>
+      </div>
+      <p class="amenity-source">Amenity details: <a href="https://www.selectofficesuites.com/office-space-for-rent-flatiron-district-new-york-city/" target="_blank" rel="noopener noreferrer">Select Office Suites — Flatiron</a>.</p>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-social">
+        <a href="/contact/" class="footer-social-link" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="footer-social-svg" aria-hidden="true">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+        </a>
+        <a href="https://primal.net/p/nprofile1qqsrzwgcg39ck26lc3e2yfjhntgcecnlgy9evsuxrfsxx6p46r5s3pgzdvhyj" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Nostr">
+            <span class="footer-social-icon footer-social-icon-nostr" aria-hidden="true"></span>
+        </a>
+        <a href="https://x.com/freedomlabnyc" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="footer-social-svg" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/freedom-lab-nyc/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="footer-social-svg" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+        </a>
+        <a href="/onion/" class="footer-social-link" aria-label="Onion Site">
+            <span class="footer-social-icon footer-social-icon-onion" aria-hidden="true"></span>
+        </a>
+    </div>
+</footer>
+  <script src="/js/footer.js?v=build-partials-1"></script><script src="/js/social-config.js"></script>
+</body>
+</html>
