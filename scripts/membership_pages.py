@@ -28,23 +28,27 @@ def sprite(key):
             f'aria-hidden="true" focusable="false">{rects}</svg>')
 
 
+def core_slugs():
+    """Slugs of every non-digital tier — the 'across the board' lineup."""
+    return {t['slug'] for t in TIERS if not t.get('digital')}
+
+
 def shared_benefits():
-    """Benefits rendered gold: offered by more than one tier at the same
-    terms, and not marked shared_color=False (discounts and tier-specific
-    perks stay white even when they appear on several tiers)."""
-    return {b['benefit'] for b in BENEFITS
-            if len(b['tiers']) > 1 and b.get('shared_color', True)}
+    """Benefits rendered gold: offered across the board, i.e. by every
+    non-digital tier. Anything absent from even one core tier stays white."""
+    core = core_slugs()
+    return {b['benefit'] for b in BENEFITS if core <= set(b['tiers'])}
 
 
 def tier_benefits(slug):
     """Deterministic card order: pinned benefits first (matrix order), then
-    tier-unique benefits, then benefits shared with other tiers. Ordering
-    follows multi-tier membership; color (shared_benefits) is independent."""
-    multi = {b['benefit'] for b in BENEFITS if len(b['tiers']) > 1}
+    white benefits (not across the board: tier-specific perks, discounts,
+    partial coverage), then gold benefits (across the board)."""
+    gold = shared_benefits()
     mine = [b['benefit'] for b in BENEFITS if slug in b['tiers']]
     pinned = [b['benefit'] for b in BENEFITS if slug in b['tiers'] and b.get('pin') == 'top']
     rest = [b for b in mine if b not in pinned]
-    return pinned + [b for b in rest if b not in multi] + [b for b in rest if b in multi]
+    return pinned + [b for b in rest if b not in gold] + [b for b in rest if b in gold]
 
 
 def tier_options():

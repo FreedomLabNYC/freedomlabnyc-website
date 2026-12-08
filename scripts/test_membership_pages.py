@@ -39,33 +39,40 @@ class MembershipPages(unittest.TestCase):
         body = (SITE / 'apply/index.html').read_text()
         expected = {
             'Spark': ['Two coworking days each week',
-                      'Early access to all events',
                       '50% off paid events',
+                      'Early access to all events',
                       'Member-only events and workshops',
+                      'Member group chat',
                       'Guest privileges'],
             'Torch': ['24/7 access',
-                      'Early access to all events',
                       '50% off paid events',
+                      'Early access to all events',
                       'Member-only events and workshops',
+                      'Member group chat',
                       'Guest privileges'],
             'Fire': ['24/7 access',
                      'Free access to all events',
                      'Mail handling',
                      'Early access to all events',
                      'Member-only events and workshops',
+                     'Member group chat',
                      'Guest privileges'],
-            'Pixel': ['Access to member group chat',
-                      'Access to member-only events',
-                      'Monthly day pass (stackable for up to 3 days)'],
+            'Pixel': ['Monthly day pass (stackable for up to 3 days)',
+                      'Member-only events and workshops',
+                      'Member group chat'],
         }
         for name, want in expected.items():
             segment = body.split(f'>{name}</p>', 1)[1].split('</ul>', 1)[0]
             got = re.findall(r'<li(?: class="[^"]*")?>(.*?)</li>', segment)
             self.assertEqual(got, want, f'{name} benefit order')
+        # Gold: included across the board (every non-digital tier).
         for benefit in ('Early access to all events', 'Member-only events and workshops',
-                        'Guest privileges', '24/7 access'):
+                        'Member group chat', 'Guest privileges'):
             self.assertIn(f'<li class="benefit-shared">{benefit}</li>', body)
-        self.assertIn('<li>50% off paid events</li>', body)
+        # White: partial coverage and tier-specific perks, pinned or not.
+        for benefit in ('24/7 access', '50% off paid events', 'Two coworking days each week',
+                        'Free access to all events', 'Mail handling'):
+            self.assertIn(f'<li>{benefit}</li>', body)
         self.assertNotIn('Gold bullets', body)
         self.assertNotIn('t-shirt', body)
         self.assertEqual(body.count('class="stage-tier"'), 3)
@@ -75,7 +82,12 @@ class MembershipPages(unittest.TestCase):
     def test_matrix_schema(self):
         """Guardrail for hand edits to the privilege matrix."""
         root = Path(__file__).resolve().parents[1]
-        slugs = {t['slug'] for t in json.loads((root / 'templates/membership/tiers.json').read_text())}
+        tiers = json.loads((root / 'templates/membership/tiers.json').read_text())
+        slugs = set()
+        for t in tiers:
+            self.assertIn(set(t), ({'slug', 'name', 'monthly'}, {'slug', 'name', 'monthly', 'digital'}), t)
+            self.assertTrue(t['name'] and isinstance(t['monthly'], int))
+            slugs.add(t['slug'])
         rows = json.loads((root / 'templates/membership/benefits.json').read_text())
         names = [r['benefit'] for r in rows]
         self.assertEqual(len(names), len(set(names)), 'duplicate benefit rows')

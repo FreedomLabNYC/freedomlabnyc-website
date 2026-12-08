@@ -1,5 +1,5 @@
 [
-  {"slug": "pixel", "name": "Pixel", "monthly": 25},
+  {"slug": "pixel", "name": "Pixel", "monthly": 25, "digital": true},
   {"slug": "sparkmaker", "name": "Spark", "monthly": 100},
   {"slug": "torchbearer", "name": "Torch", "monthly": 250},
   {"slug": "flamekeeper", "name": "Fire", "monthly": 400}
