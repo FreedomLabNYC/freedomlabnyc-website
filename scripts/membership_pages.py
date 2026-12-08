@@ -55,8 +55,25 @@ def tier_options():
     return ''.join(f'<option value="{escape(t["slug"])}">{escape(t["name"])} — ${t["monthly"]}/month</option>' for t in TIERS)
 
 
+# Bitcoin prepaid blocks — mirrors crm_bridge/crm_stack BLOCKS (kept in sync
+# by the shared tier registry; owner-approved 2026-12-07: 20% off 6-mo, 30% off 12-mo).
+BTC_BLOCKS = {
+    "pixel": {6: 12000, 12: 21000},
+    "sparkmaker": {6: 48000, 12: 84000},
+    "torchbearer": {6: 120000, 12: 210000},
+    "flamekeeper": {6: 192000, 12: 336000},
+}
+BTC_CHECKOUT_ORIGIN = "https://pay.freedomlab.nyc"
+
+
 def client_config():
-    config = dict(apiOrigin=API_ORIGIN, prices={t['slug']: t['monthly'] for t in TIERS})
+    config = dict(
+        apiOrigin=API_ORIGIN,
+        prices={t['slug']: t['monthly'] for t in TIERS},
+        btcEnabled=False,
+        btcCheckoutOrigin=BTC_CHECKOUT_ORIGIN,
+        btcBlocks=BTC_BLOCKS,
+    )
     return 'window.membershipConfig = ' + json.dumps(config) + ';\n'
 
 

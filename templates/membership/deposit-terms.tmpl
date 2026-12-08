@@ -1,4 +1,24 @@
 <p id="deposit-notice" role="status" tabindex="-1"></p>
+      <div hidden id="deposit-method-choice" class="deposit-method">
+        <label><input type="radio" name="deposit-method" value="card" checked> Pay by card — deposit now, monthly billing after activation</label>
+        <label><input type="radio" name="deposit-method" value="btc"> Pay with Bitcoin — prepaid block, no card on file</label>
+      </div>
+      <section hidden id="btc-review" class="deposit-terms" aria-labelledby="btc-heading">
+        <h2 id="btc-heading" tabindex="-1">Pay with Bitcoin</h2>
+        <p>Bitcoin can’t auto-charge, so it buys a prepaid block instead of a deposit:</p>
+        <label for="btc-block">Prepaid block</label>
+        <select id="btc-block">
+          <option value="6">6 months — 20% off</option>
+          <option value="12">12 months — 30% off</option>
+        </select>
+        <p id="btc-price" aria-live="polite"></p>
+        <label for="btc-email">Email for your receipt</label>
+        <input type="email" id="btc-email" autocomplete="email" required>
+        <p id="btc-cancellation">Your payment is a one-way on-chain transaction. Membership activates after one confirmation; the block runs from activation. Questions before paying? Email info@freedomlab.nyc.</p>
+        <label><input aria-describedby="btc-cancellation" type="checkbox" id="btc-consent" required> I agree to pay the selected amount now on-chain for this prepaid block.</label>
+        <button id="btc-continue" type="button" class="tier-cta" disabled>Continue to Bitcoin payment</button>
+        <p id="btc-status" role="status" tabindex="-1"></p>
+      </section>
       <section hidden id="deposit-review" class="deposit-terms" aria-labelledby="deposit-heading">
         <h2 id="deposit-heading" tabindex="-1">Reserve your first month</h2>
         <p>Your one-time deposit covers your first month of membership. The launch date is still to be determined. You won’t be charged again when your membership activates.</p>
