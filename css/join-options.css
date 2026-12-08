@@ -518,3 +518,13 @@ body.join-option-page {
   .join-option-page *::before,
   .join-option-page *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Four tiers render four-across on wide screens (no orphan card),
+   two-by-two on mid screens, single column below. */
+@media (min-width: 641px) and (max-width: 1099px) {
+  .stage-tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .stage-tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
