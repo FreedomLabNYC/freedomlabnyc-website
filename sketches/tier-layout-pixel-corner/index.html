@@ -1,538 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pixel corner + main trio — layout study | Freedom Lab NYC</title>
-<style>@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url('https://freedomlab.nyc/static/fonts/press-start-2p-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('https://freedomlab.nyc/static/fonts/space-grotesk-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url('https://freedomlab.nyc/static/fonts/jetbrains-mono-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<style>/* Freedom Lab join-page layout studies */
-:root {
-  --fl-green: #32d011;
-  --fl-green-soft: #9df38b;
-  --fl-ink: #070a08;
-  --fl-surface: #0d120e;
-  --fl-surface-2: #121913;
-  --fl-text: #f5f7f4;
-  --fl-muted: #a9b3aa;
-  --fl-line: rgba(245, 247, 244, 0.16);
-  --fl-radius: 22px;
-  --fl-max: 1420px;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply for Freedom Lab NYC's invitation-only membership soft launch in Flatiron.">
+  <title>Layout study B: Pixel corner — Apply | Freedom Lab NYC</title>
+  <link rel="canonical" href="https://freedomlab.nyc/apply/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preload" href="/static/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/img/join-flatiron/lounge.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/css/styles.css?v=footer-icon-tone-1">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/join-options.css?v=pixel-tier-1">
+  <link rel="stylesheet" href="/css/join-amenity-options.css?v=6">
+  <meta property="og:type" content="website"><meta property="og:title" content="Apply for Freedom Lab membership"><meta property="og:description" content="Apply for Freedom Lab NYC's invitation-only membership soft launch in Flatiron."><meta property="og:image" content="https://freedomlab.nyc/static/img/FL%20Signature%20Rectangular2.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Apply for Freedom Lab membership"><meta name="twitter:description" content="Apply for Freedom Lab NYC's invitation-only membership soft launch in Flatiron."><meta name="twitter:image" content="https://freedomlab.nyc/static/img/FL%20Signature%20Rectangular2.png">
 
-body.join-option-page {
-  min-height: 100vh;
-  margin: 0;
-  overflow-x: hidden;
-  color: var(--fl-text);
-  background: var(--fl-ink);
-  font-family: "Space Grotesk", sans-serif;
-}
-
-.join-option-page *,
-
-.join-option-page *::before,
-.join-option-page *::after { box-sizing: border-box; }
-
-.join-option-page a { color: inherit; }
-.join-option-page main { overflow: clip; }
-
-.option-switcher {
-  width: min(var(--fl-max), calc(100% - 40px));
-  margin: 18px auto 0;
-  display: flex;
-  justify-content: flex-end;
-  gap: 7px;
-}
-
-.option-switcher a {
-  min-width: 44px;
-  min-height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--fl-line);
-  border-radius: 999px;
-  color: var(--fl-muted);
-  text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 700;
-}
-
-.option-switcher a:hover,
-.option-switcher a:focus-visible,
-.option-switcher a[aria-current="page"] {
-  outline: none;
-  border-color: var(--fl-green);
-  color: var(--fl-green);
-  background: rgba(50, 208, 17, 0.08);
-}
-
-.hero-title {
-  margin: 0;
-  color: var(--fl-text);
-  font-family: "Press Start 2P", monospace;
-  font-size: clamp(2.2rem, 5.8vw, 5.75rem);
-  line-height: 1.14;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-}
-
-.hero-title em {
-  color: var(--fl-green);
-  font-style: normal;
-}
-
-.hero-copy {
-  max-width: 650px;
-  margin: 0;
-  color: var(--fl-muted);
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  line-height: 1.6;
-}
-
-.photo-caption {
-  color: rgba(245, 247, 244, 0.72);
-  font-size: 0.76rem;
-  line-height: 1.4;
-}
-
-.price {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  color: var(--fl-text);
-}
-
-.price strong {
-  font-family: "Press Start 2P", monospace;
-  font-size: clamp(2rem, 3.8vw, 3.4rem);
-  font-weight: 400;
-  letter-spacing: -0.05em;
-}
-
-.price span { color: var(--fl-muted); font-size: 0.9rem; }
-
-.benefit-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.benefit-list li {
-  position: relative;
-  padding-left: 1.35rem;
-  color: #d7ddd7;
-  font-size: 0.94rem;
-  line-height: 1.48;
-}
-
-.benefit-list li + li { margin-top: 0.7rem; }
-.benefit-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.48rem;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--fl-green);
-  transform: rotate(45deg);
-}
-
-.benefit-list li.benefit-shared {
-  color: #e3c37a;
-}
-
-.benefit-list li.benefit-shared::before {
-  background: #d9b45b;
-  border-color: #d9b45b;
-}
-
-.benefit-legend {
-  margin-top: 1.1rem;
-}
-
-.tier-name {
-  margin: 0;
-  color: var(--fl-green-soft);
-  font-size: 0.82rem;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.tier-cta,
-.primary-cta {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.85rem 1.1rem;
-  border: 1px solid var(--fl-green);
-  border-radius: 11px;
-  color: #051005;
-  background: var(--fl-green);
-  text-decoration: none;
-  font-weight: 750;
-  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
-}
-
-.tier-cta:hover,
-.primary-cta:hover { transform: translateY(-2px); background: #48e328; }
-.tier-cta:focus-visible,
-.primary-cta:focus-visible { outline: 3px solid rgba(50, 208, 17, 0.38); outline-offset: 3px; }
-
-.soft-launch-note {
-  margin: 0;
-  color: var(--fl-muted);
-  font-size: 0.86rem;
-  line-height: 1.5;
-}
-
-/* Option 1: Editorial strip */
-.editorial-shell {
-  width: min(var(--fl-max), calc(100% - 40px));
-  margin: 22px auto 80px;
-}
-
-.editorial-hero {
-  min-height: 660px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(370px, 0.75fr);
-  border: 1px solid var(--fl-line);
-  border-radius: 28px;
-  overflow: hidden;
-  background: var(--fl-surface);
-}
-
-.editorial-photo {
-  position: relative;
-  min-height: 660px;
-  margin: 0;
-}
-
-.editorial-photo img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-}
-
-.editorial-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 42%, rgba(7, 10, 8, 0.24) 100%);
-  pointer-events: none;
-}
-
-.editorial-photo figcaption {
-  position: absolute;
-  left: 18px;
-  bottom: 15px;
-  z-index: 1;
-  padding: 7px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-  background: rgba(7, 10, 8, 0.65);
-  backdrop-filter: blur(8px);
-}
-
-.editorial-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 30px;
-  padding: clamp(2rem, 5vw, 5rem);
-}
-
-.editorial-copy .hero-title { font-size: clamp(2.25rem, 3.6vw, 3.6rem); }
-.editorial-copy .primary-cta { align-self: flex-start; }
-
-.editorial-pricing { margin-top: 22px; }
-.editorial-pricing-header {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 28px 0 18px;
-}
-
-.editorial-pricing-header h2 {
-  margin: 0;
-  color: var(--fl-text);
-  font-size: clamp(1.55rem, 3vw, 2.65rem);
-}
-
-.editorial-pricing-header p { max-width: 500px; text-align: right; }
-
-.editorial-tier-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--fl-line);
-  border-radius: 24px;
-  overflow: hidden;
-}
-
-.editorial-tier {
-  min-height: 430px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  padding: clamp(1.5rem, 3vw, 2.4rem);
-  background: var(--fl-surface);
-}
-
-.editorial-tier + .editorial-tier { border-left: 1px solid var(--fl-line); }
-.editorial-tier:nth-child(2) { background: #101811; }
-.editorial-tier .tier-cta { margin-top: auto; }
-
-/* Option 2: Action center */
-.action-shell {
-  width: min(1240px, calc(100% - 40px));
-  margin: 22px auto 80px;
-}
-
-.action-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(380px, 0.78fr);
-  min-height: 520px;
-  border: 1px solid var(--fl-line);
-  border-radius: 28px;
-  overflow: hidden;
-  background: var(--fl-surface);
-}
-
-.action-photo { position: relative; min-height: 520px; margin: 0; }
-.action-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 55% center; }
-.action-photo figcaption {
-  position: absolute;
-  left: 18px;
-  bottom: 15px;
-  padding: 7px 10px;
-  border-radius: 999px;
-  color: #fff;
-  background: rgba(7, 10, 8, 0.7);
-}
-
-.action-intro {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 25px;
-  padding: clamp(2rem, 4.8vw, 4.4rem);
-}
-
-.action-intro .hero-title { font-size: clamp(2.1rem, 4.4vw, 4rem); }
-.action-intro .primary-cta { align-self: flex-start; }
-
-.action-pricing {
-  margin-top: 22px;
-  padding: clamp(1.2rem, 3vw, 2rem);
-  border: 1px solid var(--fl-line);
-  border-radius: 24px;
-  background: #0a0e0b;
-}
-
-.action-pricing > h2 {
-  margin: 0 0 8px;
-  color: var(--fl-text);
-  font-size: clamp(1.5rem, 3vw, 2.35rem);
-}
-
-.action-pricing > .soft-launch-note { margin-bottom: 20px; }
-
-.action-tier {
-  display: grid;
-  grid-template-columns: minmax(120px, 0.6fr) minmax(150px, 0.55fr) minmax(0, 1.55fr) minmax(150px, 0.55fr);
-  gap: 24px;
-  align-items: center;
-  min-height: 160px;
-  padding: 24px;
-  border-top: 1px solid var(--fl-line);
-}
-
-.action-tier:first-of-type { border-top: 0; }
-.action-tier .price strong { font-size: clamp(1.8rem, 3vw, 2.7rem); }
-.action-tier .benefit-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
-}
-.action-tier .benefit-list li + li { margin-top: 0; }
-.action-tier .tier-cta { width: 100%; }
-
-/* Option 3: Image-led overlap */
-.stage-shell { margin: 0 0 80px; }
-.stage-hero {
-  position: relative;
-  min-height: 820px;
-  display: flex;
-  align-items: flex-start;
-  overflow: hidden;
-}
-
-.stage-hero > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center 48%;
-}
-
-.stage-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(4, 7, 5, 0.86) 0%, rgba(4, 7, 5, 0.54) 48%, rgba(4, 7, 5, 0.16) 78%),
-    linear-gradient(180deg, rgba(4, 7, 5, 0.06) 35%, #070a08 100%);
-}
-
-.stage-copy {
-  position: relative;
-  z-index: 1;
-  width: min(var(--fl-max), calc(100% - 40px));
-  margin: 0 auto;
-  padding: 88px 0 0;
-}
-
-.option-stage .hero-title {
-  max-width: 760px;
-  font-size: clamp(2rem, 3.6vw, 3.7rem);
-}
-
-.stage-copy .hero-copy { margin-top: 24px; color: rgba(255, 255, 255, 0.82); }
-.stage-copy .primary-cta { margin-top: 30px; }
-.stage-caption {
-  position: absolute;
-  right: max(20px, calc((100vw - var(--fl-max)) / 2));
-  top: 28px;
-  bottom: auto;
-  z-index: 2;
-}
-
-.stage-pricing {
-  position: relative;
-  z-index: 3;
-  width: min(var(--fl-max), calc(100% - 40px));
-  margin: -360px auto 0;
-}
-
-.stage-tier-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.stage-tier {
-  min-height: 430px;
-  display: flex;
-  flex-direction: column;
-  gap: 21px;
-  padding: clamp(1.45rem, 3vw, 2.3rem);
-  border: 1px solid var(--fl-line);
-  border-radius: 22px;
-  background: rgba(11, 16, 12, 0.94);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.35);
-}
-
-.stage-tier:nth-child(2) { transform: translateY(-24px); border-color: rgba(50, 208, 17, 0.62); }
-.stage-tier .tier-cta { margin-top: auto; }
-.stage-note { margin-top: 12px; text-align: center; }
-
-@media (max-width: 1020px) {
-  .editorial-hero,
-  .action-hero { grid-template-columns: 1fr; }
-  .editorial-photo,
-  .action-photo { min-height: 440px; }
-  .editorial-copy,
-  .action-intro { padding: 2.3rem; }
-  .editorial-tier-grid,
-  .stage-tier-grid { grid-template-columns: 1fr; }
-  .editorial-tier { min-height: 0; }
-  .editorial-tier + .editorial-tier { border-left: 0; border-top: 1px solid var(--fl-line); }
-  .stage-tier { min-height: 0; }
-  .stage-tier:nth-child(2) { transform: none; }
-  .stage-pricing { margin-top: -90px; }
-  .action-tier {
-    grid-template-columns: minmax(100px, 0.6fr) minmax(140px, 0.55fr) minmax(0, 1.25fr);
-  }
-  .action-tier .tier-cta { grid-column: 1 / -1; }
-}
-
-@media (max-width: 720px) {
-  .option-switcher,
-  .editorial-shell,
-  .action-shell,
-  .stage-copy,
-  .stage-pricing { width: min(calc(100% - 24px), var(--fl-max)); }
-  .option-switcher { margin-top: 12px; }
-  .editorial-shell,
-  .action-shell { margin-top: 12px; }
-  .editorial-hero,
-  .action-hero { border-radius: 20px; }
-  .editorial-photo,
-  .action-photo { min-height: 330px; }
-  .editorial-copy,
-  .action-intro { padding: 1.6rem; }
-  .hero-title,
-  .editorial-copy .hero-title,
-  .action-intro .hero-title { font-size: clamp(1.85rem, 10vw, 3rem); }
-  .editorial-pricing-header { align-items: start; flex-direction: column; }
-  .editorial-pricing-header p { text-align: left; }
-  .editorial-tier-grid { border-radius: 18px; }
-  .action-pricing { padding: 1rem; }
-  .action-tier {
-    grid-template-columns: 1fr 1fr;
-    gap: 17px;
-    padding: 22px 4px;
-  }
-  .action-tier .benefit-list {
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr;
-  }
-  .action-tier .tier-cta { grid-column: 1 / -1; }
-  .stage-hero { min-height: 540px; }
-  .stage-copy { padding: 56px 0 96px; }
-  .option-stage .hero-title {
-    max-width: 100%;
-    font-size: clamp(1.8rem, 9.2vw, 2.35rem);
-    line-height: 1.16;
-  }
-  .stage-copy .hero-copy {
-    max-width: 100%;
-    margin-top: 18px;
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-  .stage-caption { right: 12px; top: auto; bottom: 68px; }
-  .stage-pricing { margin-top: -58px; }
-  .stage-tier-grid { gap: 12px; }
-  .stage-tier {
-    gap: 16px;
-    padding: 1.35rem;
-    border-radius: 18px;
-  }
-  .stage-tier .benefit-list li { font-size: 0.9rem; }
-  .stage-tier .benefit-list li + li { margin-top: 0.55rem; }
-  .price strong { font-size: 2.25rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .join-option-page *,
-  .join-option-page *::before,
-  .join-option-page *::after { scroll-behavior: auto !important; transition: none !important; }
-}
-</style>
 <style>
-.sketch-note { max-width: var(--fl-max); margin: 14px auto 0; padding: 0 24px;
-  font: 11px/1.4 'JetBrains Mono', monospace; color: var(--fl-muted); }
-.sketch-note a { color: var(--fl-green-soft); }
-
-.corner-wrap { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 16px; align-items: start;
-  max-width: var(--fl-max); margin: 0 auto; }
+.corner-wrap { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 16px; align-items: start; }
 .pixel-corner { padding: 16px 15px; }
 .pixel-corner .tier-name { font-size: 10px; }
 .pixel-corner .price strong { font-size: 19px; }
@@ -541,18 +27,101 @@ body.join-option-page {
 .pixel-tag { margin: 10px 0 0; font: 8px/1.5 'Press Start 2P', monospace; color: var(--fl-green-soft); letter-spacing: .06em; }
 @media (max-width: 1099px) { .corner-wrap { grid-template-columns: 1fr; } }
 </style>
+
+<meta name="robots" content="noindex, nofollow">
+<style>
+.study-badge { position: fixed; top: 14px; right: 14px; z-index: 50;
+  font: 9px/1.6 'Press Start 2P', monospace; color: #070a08; background: #9df38b;
+  padding: 7px 10px; border-radius: 6px; letter-spacing: .04em; }
+</style>
 </head>
-<body class="join-option-page option-stage amenity-variant-a amenity-fullscreen">
-<p class="sketch-note">Layout study — not linked from site navigation. <a href="/">freedomlab.nyc</a></p>
-<main class="stage-shell">
+<body class="join-option-page option-stage amenity-variant-a amenity-fullscreen"><p class="study-badge">LAYOUT STUDY B</p>
+
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+<header class="site-nav-header" data-shared-navigation>
+    <a href="/" class="logo" aria-label="Freedom Lab NYC home">
+        <picture>
+            <source srcset="/static/img/FLNYC 2LINE+LOGO.webp" type="image/webp">
+            <img src="/static/img/FLNYC 2LINE+LOGO.png" alt="Freedom Lab NYC" class="logo-wide" width="869" height="494">
+        </picture>
+    </a>
+    <nav class="nav-menu" id="navMenu" aria-label="Primary">
+        <a href="/classes-events/" class="nav-link" data-nav-key="classes-events">Classes &amp; Events</a>
+        <a href="/resources/" class="nav-link" data-nav-key="resources">Resources</a>
+        <a href="/contact/" class="nav-link" data-nav-key="contact">Contact</a>
+        <a href="/donate/" class="nav-link" data-nav-key="donate">Donate</a>
+        <a href="/apply/" class="nav-btn active" data-nav-key="apply" aria-current="page">Apply</a>
+    </nav>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="navMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+<noscript>
+    <style>
+        @media (max-width: 768px) {
+            .mobile-overlay { display: none !important; }
+            .site-nav-header {
+                height: auto !important;
+                min-height: 76px;
+                flex-wrap: wrap;
+                padding-bottom: 12px !important;
+            }
+            .site-nav-header .hamburger { display: none !important; }
+            .site-nav-header .nav-menu {
+                position: static !important;
+                order: 3;
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100% !important;
+                height: auto !important;
+                margin: 8px 0 0 !important;
+                padding: 0 !important;
+                gap: 4px 8px !important;
+                transform: none !important;
+                visibility: visible !important;
+                background: transparent !important;
+                border: 0 !important;
+            }
+            .site-nav-header .nav-link,
+            .site-nav-header .nav-btn {
+                justify-content: center;
+                width: 100%;
+                min-height: 44px;
+                margin: 0 !important;
+                padding: 8px !important;
+                border-bottom: 1px solid var(--border);
+                text-align: center;
+            }
+            .site-nav-header .nav-btn {
+                grid-column: 1 / -1;
+                justify-self: center;
+                max-width: 180px;
+                border-bottom: 0;
+            }
+        }
+    </style>
+</noscript>
+  <script src="/js/nav.js?v=build-partials-1"></script>
+
+
+    <main class="stage-shell">
+    <section class="stage-hero" aria-labelledby="page-title">
+      <img src="/static/img/join-flatiron/lounge.webp" alt="Bright shared lounge at the Flatiron workspace" width="1424" height="949" fetchpriority="high">
+      <div class="stage-copy">
+        <h1 class="hero-title" id="page-title">A home for <em>freedom tech.</em></h1>
+        <p class="hero-copy">Work, meet, teach, and build alongside the Freedom Lab community in Flatiron.</p>
+      </div>
+      <p class="photo-caption stage-caption">Flatiron workspace</p>
+    </section>
+
     <section class="stage-pricing" id="membership-options" aria-label="Membership options">
       <div class="corner-wrap">
         <aside class="stage-tier pixel-corner">
           <p class="tier-name">Pixel</p><div class="price"><strong>$25</strong><span>/ month</span></div>
           <ul class="benefit-list"><li>Official membership / friend of the lab status</li><li>Member newsletter and Signal group chat</li><li>Monthly day pass (stackable, up to 3 days)</li></ul>
           <a class="tier-cta" href="/join/apply/?tier=pixel&amp;source=apply" aria-label="Apply for Pixel">Apply</a>
-                  <p class="pixel-tag">Digital membership</p>
-        </aside>
+          <p class="pixel-tag">Digital membership</p>
+</aside>
         <div class="stage-tier-grid">
           <article class="stage-tier">
           <p class="tier-name">Spark</p><div class="price"><strong>$100</strong><span>/ month</span></div>
@@ -574,5 +143,48 @@ body.join-option-page {
       <p class="soft-launch-note stage-note benefit-legend">Gold bullets mark benefits included in more than one tier.</p>
       <p class="soft-launch-note stage-note">Apply to be a founding member. Founding prices will be grandfathered in.</p>
     </section>
-</main>
-</body></html>
+
+    <section class="member-amenities" id="amenities" aria-labelledby="amenities-title">
+      <h2 id="amenities-title">Amenities</h2>
+      <p class="amenity-subtitle">We are hosted in an office building that provides the following amenities:</p>
+      <svg class="amenity-symbols" aria-hidden="true"><symbol id="icon-staff" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8.5" r="2.5"/><path d="M2.5 21c.5-4.4 2.3-6.5 5.5-6.5s5 2.1 5.5 6.5M13.5 15.5c.9-.7 2-1 3.3-1 2.8.2 4.2 2.3 4.7 6.5"/></symbol><symbol id="icon-refreshments" viewBox="0 0 24 24"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5c0 1.3 1 1.5 1 2.7M12 3.5c0 1.3 1 1.5 1 2.7"/></symbol><symbol id="icon-technology" viewBox="0 0 24 24"><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M7 17h.01M11 17h.01M6 10a9 9 0 0 1 12 0M9 12a4.8 4.8 0 0 1 6 0"/></symbol><symbol id="icon-facility" viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14M8 10h2m4 0h2m-8 4h2m4 0h2M8 21v-4h8v4"/></symbol><symbol id="icon-open" viewBox="0 0 24 24"><circle cx="10" cy="12" r="8"/><path d="M10 7v5l3 2M18 4h3v16h-3"/></symbol></svg>
+      <div class="amenity-modules">
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-open"/></svg><h3>24/7 Access</h3><p>Building access, heating, and air conditioning are available around the clock.</p><span class="amenity-qualifier">Full-time members</span></article>
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-staff"/></svg><h3>Building staff</h3><p>Reception, IT, and management staff are on site to keep the workday running smoothly.</p></article>
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-refreshments"/></svg><h3>Refreshments</h3><p>Fresh coffee, fruit-infused water, seltzer on tap, and a stocked wine bar are available.</p></article>
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-technology"/></svg><h3>Technology</h3><p>Redundant fiber and building-wide Wi-Fi include dedicated bandwidth and secure network options.</p></article>
+        <article class="amenity-module"><svg class="amenity-icon" aria-hidden="true"><use href="#icon-facility"/></svg><h3>Facility Services</h3><p>An attended lobby, café, lounges, housekeeping, and maintenance keep the space ready to use.</p></article>
+      </div>
+      <p class="amenity-source">Amenity details: <a href="https://www.selectofficesuites.com/office-space-for-rent-flatiron-district-new-york-city/" target="_blank" rel="noopener noreferrer">Select Office Suites — Flatiron</a>.</p>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-social">
+        <a href="/contact/" class="footer-social-link" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="footer-social-svg" aria-hidden="true">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+        </a>
+        <a href="https://primal.net/p/nprofile1qqsrzwgcg39ck26lc3e2yfjhntgcecnlgy9evsuxrfsxx6p46r5s3pgzdvhyj" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Nostr">
+            <span class="footer-social-icon footer-social-icon-nostr" aria-hidden="true"></span>
+        </a>
+        <a href="https://x.com/freedomlabnyc" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="footer-social-svg" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/freedom-lab-nyc/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="footer-social-svg" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+        </a>
+        <a href="/onion/" class="footer-social-link" aria-label="Onion Site">
+            <span class="footer-social-icon footer-social-icon-onion" aria-hidden="true"></span>
+        </a>
+    </div>
+</footer>
+  <script src="/js/footer.js?v=build-partials-1"></script><script src="/js/social-config.js"></script>
+</body>
+</html>
