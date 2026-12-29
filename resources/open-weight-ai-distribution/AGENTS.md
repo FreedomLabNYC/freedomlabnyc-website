@@ -19,55 +19,27 @@ A useful first question: has the reader lost the website, the way to find the fi
 - Checking: A hash is a short code calculated from data. Compare it to a value from a trusted publisher for the exact file. A match checks the bytes, not the publisher’s intentions, license, safety or performance. A hash cannot recreate lost bytes. A signature links a statement to a key, not necessarily to the person you think owns it.
 - Running: Weights are learned numbers. A usable release may also need architecture settings, a tokenizer (rules for converting text into numbers), compatible software and enough memory. Downloading weights is not running a model. Open weights do not automatically imply open training data, unrestricted redistribution or an open-source license.
 
-## How the scores work
-
-Start at 1. Add up to 3 points each for finding the model, downloading it and keeping it available. Higher scores mean fewer ways for one operator to cut off access. This is an editorial scale designed for this article, not a measured percentage, network survey, trust score or ranking of overall usefulness. It scores the described distribution path after publication, not how decentralized the training was. Use the highest applicable level per category, never sum levels within one category.
-
-- **Finding it** — 0: one site. 1: a saved link or ID works elsewhere. 2: separate catalogs list the release. 3: independent servers can share the same searchable listing.
-- **Downloading it** — 0: one host. 1: a fixed backup. 2: the publisher chooses several servers. 3: anyone with the data can serve it independently.
-- **Keeping it** — 0: the host decides. 1: volunteers must keep sharing. 2: operators can explicitly protect a copy from automatic cleanup. 3: the data travels with a larger public archive that people already preserve.
-
-| Route | Finding | Downloading | Keeping | Total including base 1 |
-|---|---:|---:|---:|---:|
-| Hugging Face | 0 | 0 | 0 | 1/10 |
-| BitTorrent | 1 | 3 | 1 | 6/10 |
-| NostrFace + BitTorrent | 3 | 3 | 1 | 8/10 |
-| IPFS | 1 | 3 | 2 | 7/10 |
-| Bitcoin · original Brok | 1 | 3 | 3 | 8/10 |
-
-A tie can hide different strengths. A high score does not promise a working download, fast transfer, safety, privacy or resistance to every form of censorship. One well-maintained central server may outperform a dormant peer network. A browser tied to a single gateway may still fail even when the underlying network has the data. A specific deployment can differ from the design. Describe those differences rather than changing the published scores silently.
-
 ## Route notes and common misunderstandings
 
-### Hugging Face (1/10) · #hugging-face
-
-One company runs both the model page and the download. Independent copies are outside this route.
+### Hugging Face · #hugging-face
 
 The person uploading a release need not have trained it. Subject to permissions and license, a repository owner can change what they publish. Hugging Face operates the service and can restrict access on its platform. Neither can erase independent downloads by removing the page. A mirror is another site hosting a copy. For a gated release, distinguish authentication or license acceptance from deletion; use the authorized access process. [1–3]
 
-### BitTorrent (6/10) · #bittorrent
-
-A saved magnet link works without the directory. Volunteers must keep sharing every piece.
+### BitTorrent · #bittorrent
 
 A torrent describes files shared using BitTorrent. A magnet link identifies the download; it does not contain the weights. Compatible apps can find one another without a central tracker for public torrents that support distributed lookup. Transmission and qBittorrent can exchange pieces because they follow the same rules. A sender can have some or all of the pieces. A complete copy on one computer is sufficient but not necessary: Alice might have pieces 1–3, Bob pieces 2 and 4. Together they can supply all four. If only Bob has piece 4 and disconnects, the transfer can stall until a source returns. Nobody has to coordinate a takedown for a rare piece to go offline. The availability study illustrates a possibility, not current prevalence. Torrent apps can upload as they download and expose network addresses to other participants. [4–9]
 
-### NostrFace + BitTorrent (8/10) · #nostrface
+### NostrFace + BitTorrent · #nostrface
 
-Independent relays can preserve the listing. The files still depend on the same people sharing them over BitTorrent.
+A relay is a server that accepts and redistributes messages. NostrFace uses Nostr for signed model listings and BitTorrent for peer downloads. The same listing can reach multiple relays, so losing one website need not end discovery. Relays can filter or discard listings. A relay is not automatically a file host. Another compatible client still needs a relay that kept the listing. A publisher signature does not prove a working download. [10]
 
-A relay is a server that accepts and redistributes messages. NostrFace uses Nostr for signed model listings and BitTorrent for peer downloads. The same listing can reach multiple relays, so losing one website need not end discovery. Relays can filter or discard listings. A relay is not automatically a file host. Another compatible client still needs a relay that kept the listing. A publisher signature does not prove a working download. Compare equivalent peers when explaining the two-point difference from plain BitTorrent. The score concerns the torrent route, not optional web or IPFS alternatives. [10]
-
-### IPFS (7/10) · #ipfs
-
-A saved content ID works across gateways. Independent operators can choose to keep copies online.
+### IPFS · #ipfs
 
 The InterPlanetary File System identifies data by content instead of naming a particular server. The content identifier (CID) includes a hash and format information. For a large file the ID can refer to a structure linking many blocks; do not treat it as the raw file checksum. Different ways of splitting or packaging the same bytes can yield different IDs. Ordinary websites do not automatically advertise files on IPFS. A provider is a computer offering data through IPFS. A directory helps you search by name. A gateway translates a browser request into a request for the data, or serves cached data. A gateway can get all blocks from one computer or different blocks from several. The illustration is one example, not a measurement of the demo. Downloading in an ordinary browser does not automatically make the reader a provider. Pinning tells a particular IPFS installation to retain data; it does not pay for storage, guarantee uptime or force others to keep a copy. [11–16]
 
 For a hands-on example open https://weights.repo.ing/#ipfs (a directory), search all-MiniLM-L6-v2, and choose Get files for the 25.3 MB GGUF Q8_0 build. Select Download via IPFS → Download & verify, then save when prompted. This small model compares sentence meanings; it is not a chatbot. The example file gguf__all-MiniLM-L6-v2-Q8_0.gguf was 25,282,560 bytes, SHA-256 8d8c3eb7a2a0474c69d93ca84f338547f61edab295036ee411161a26f1a95ca4. Check current release metadata before relying on those details. The gateway can see the request and IP address. Do not infer the upstream provider count from one browser response. [13,17]
 
-### Bitcoin · original Brok (8/10) · #bitcoin
-
-Anyone with the transaction references and the full Bitcoin history can reconstruct the weights. This score excludes BROK V2.
+### Bitcoin · original Brok · #bitcoin
 
 The Bitcoin card evaluates the original Brok, not all models and not BROK V2. An inscription stores data in a Bitcoin transaction. The original used 65 inscriptions for the project, including 18 for 6,744,952 bytes of compressed weights. The other inscriptions are not all weights. Use the inventory to identify the pieces, order and checks. A full node that discards old blocks after validating them may not have this data. An archive can supply old transactions; the reader’s browser can extract the pieces, rebuild the model and run it locally. Bitcoin miners do not run the model for the reader. If the tracker vanishes, recovery also requires locating the records and knowing how to decode them. Preserve the inventory and reconstruction instructions independently. This unusually small example is not evidence that recording a multi-gigabyte model is cheap or practical. [18–20,22–23]
 
