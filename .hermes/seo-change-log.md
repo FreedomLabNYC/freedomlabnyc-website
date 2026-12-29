@@ -2,6 +2,9 @@
 
 Running reference for Wren. Keep entries concise; include what changed, why, and verification.
 
+## 2026-12-29 — Open-weight AI distribution
+- Added a public comparison, scoped agent reference and Resources card. Check the compiled article, breadcrumb data, sitemap and Markdown link together.
+
 ## 2026-12-12 — Membership funnel coverage
 - Build fills missing GA4 tags and adds new public directory pages to the deployed sitemap. Join and the application form are measured but remain noindex; confirmation is not a conversion.
 - Separate tier clicks, form starts, acknowledged applications, checkout attempts, valid Stripe handoffs and failures. No form answers, payment URLs or session IDs in custom funnel events.
