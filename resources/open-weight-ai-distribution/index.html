@@ -85,7 +85,7 @@
       gtag('js', new Date());
       gtag('config', 'G-5L8YH7QGBD', { anonymize_ip: true });
     </script>
-    <link rel="stylesheet" href="guide.css?v=color-block-1">
+    <link rel="stylesheet" href="guide.css?v=color-block-2">
     <link rel="alternate" type="text/markdown" href="AGENTS.md" title="Agent reference">
 </head>
 <body>
@@ -120,12 +120,15 @@
 <p>A torrent app such as Transmission can request pieces from Bob’s app, qBittorrent. Both follow the same BitTorrent rules for asking and replying. <a class="cite" href="https://www.bittorrent.org/beps/bep_0003.html" aria-label="BitTorrent rules" title="BitTorrent rules">[4]</a><a class="cite" href="https://github.com/transmission/transmission" aria-label="Transmission" title="Transmission">[8]</a><a class="cite" href="https://github.com/qbittorrent/qBittorrent" aria-label="qBittorrent" title="qBittorrent">[9]</a></p>
 <svg class="chatline" role="img" aria-label="Transmission requests piece four from qBittorrent, which sends its data back" viewBox="0 0 420 116"><g transform="translate(65 45)"><path d="M-15-11h30v18h-30z M-20 12h40 M-4 7v5h8V7" stroke="#9dcaff" stroke-width="2.2" stroke-linejoin="round" fill="none"/><text y="36">Transmission</text></g><g transform="translate(355 45)"><path d="M-15-11h30v18h-30z M-20 12h40 M-4 7v5h8V7" stroke="#9dcaff" stroke-width="2.2" stroke-linejoin="round" fill="none"/><text y="36">qBittorrent</text></g><path d="M102 36L318 36" stroke="#93abbf" stroke-width="1.7" /><path d="M311 32L318 36l-7 4" fill="none" stroke="#93abbf" stroke-width="1.7"/><text class="verb" x="210.0" y="26.0">Send piece 4, please</text><path d="M318 62H102l8-5m-8 5l8 5" stroke="#90dfbc" fill="none" stroke-width="2"/><text x="210" y="85">Here’s the data</text></svg>
 <div class="pieces"><b>Alice</b><span>1</span><span>2</span><span>3</span><span>–</span><b>Bob</b><span>–</span><span>2</span><span>–</span><span>4</span><b>You</b><span>1</span><span>2</span><span>3</span><span>4</span></div>
-<p>A dash means a missing piece. Of the two senders, only Bob has piece 4. If Bob disconnects early, your download stalls.</p></details></article><aside class="bridge"><b>BitTorrent moves the model files. NostrFace helps you find the torrent.</b></aside>
-<article id="nostrface" aria-label="NostrFace + BitTorrent">
-
-<div class="brand"><img src="nostrface.svg" alt=""><span>NostrFace</span><small>with BitTorrent</small></div>
-<figure><svg role="img" aria-label="A relay sends the listing, people share the files" viewBox="0 0 410 154"><g transform="translate(44 22)"><path d="M-15-14h30v11h-30z M-15 3h30v11h-30z M-10-9h3m-3 17h3 M1-9h9M1 8h9" stroke="#9dcaff" stroke-width="2.2" stroke-linejoin="round" fill="none"/><text y="36">Relay</text></g><g transform="translate(44 104)"><path d="M-15-11h30v18h-30z M-20 12h40 M-4 7v5h8V7" stroke="#9dcaff" stroke-width="2.2" stroke-linejoin="round" fill="none"/><text y="36">People</text></g><path d="M74 22L311 22" stroke="#93abbf" stroke-width="1.7" stroke-dasharray="4 4"/><path d="M304 18L311 22l-7 4" fill="none" stroke="#93abbf" stroke-width="1.7"/><text class="verb" x="192.5" y="12.0">Listing</text><path d="M74 104L311 104" stroke="#93abbf" stroke-width="1.7" /><path d="M304 100L311 104l-7 4" fill="none" stroke="#93abbf" stroke-width="1.7"/><text class="verb" x="192.5" y="94.0">Model files</text><path d="M316 22h14v82h-14M330 54h13" stroke="#93abbf" stroke-width="1.7" fill="none"/><g transform="translate(369 54)"><path d="M-15-11h30v18h-30z M-20 12h40 M-4 7v5h8V7" stroke="#90dfbc" stroke-width="2.2" stroke-linejoin="round" fill="none"/><text y="36">You</text></g></svg></figure>
-<p class="how">With NostrFace, a publisher can send the same torrent listing to several independent servers (Nostr relays). You can search another relay if one hides the listing. <a class="cite" href="https://raw.githubusercontent.com/nostrface/nostrface/main/README.md" aria-label="NostrFace code" title="NostrFace code">[10]</a></p><div class="weak"><strong>Weak point</strong><p>Another relay must have saved the listing. Finding it doesn’t mean anyone is still sharing the files. <a class="cite" href="https://raw.githubusercontent.com/nostrface/nostrface/main/README.md" aria-label="NostrFace code" title="NostrFace code">[10]</a></p></div>
+<p>A dash means a missing piece. Of the two senders, only Bob has piece 4. If Bob disconnects early, your download stalls.</p></details></article><aside class="bridge"><b>BitTorrent lets people share model files. NostrFace helps you find them.</b></aside>
+<article id="nostrface" aria-label="NostrFace"><div class="brand"><img src="nostrface.svg" alt="NostrFace"><span>NostrFace</span></div>
+<figure><svg viewBox="0 0 420 194" role="img" aria-label="NostrFace lists where to find a model. Computers sharing it through BitTorrent or IPFS send you the files.">
+<g fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path stroke="#7aebb2" d="M40 16h33v40H40z M48 26h17m-17 9h17m-17 9h11"/><path stroke="#9dcaff" d="M25 119h31v22H25z M20 146h41 M71 119h31v22H71z M66 146h41"/><path stroke="#7aebb2" d="M339 71h49v34h-49z M332 112h63"/><path stroke="#7aebb2" d="M111 37h208v39h12m-7-6 7 6-7 6"/><path stroke="#9dcaff" d="M115 137h204v-37h12m-7-6 7 6-7 6"/></g>
+<text x="57" y="81">NostrFace</text><text x="211" y="27">Model listing</text><text x="366" y="139">You</text><text x="63" y="170">Computers</text><text x="216" y="126">Model files</text><text x="216" y="165" style="font:15px system-ui;fill:#b7d6f5">BitTorrent or IPFS</text></svg></figure>
+<div class="how"><p>NostrFace lets you search for AI models shared through two networks: BitTorrent and the InterPlanetary File System (IPFS). <a class="cite" href="https://github.com/nostrface/nostrface" aria-label="NostrFace · How it works">[10]</a><a class="cite" href="https://x.com/nostrface/status/2137834219942420742" aria-label="IPFS listings">[26]</a></p>
+<p>Independent servers (Nostr relays) keep copies of the listings. If the main site goes down, try a backup site. Even if every relay disappears, people can rebuild the directory from a backup and check it against a record on Bitcoin. <a class="cite" href="https://nostrface.co/persistence" aria-label="Catalog recovery">[24]</a><a class="cite" href="https://x.com/nostrface/status/2137833502251106806" aria-label="Backup sites">[25]</a></p></div>
+<div class="weak"><strong>Weak point</strong><p>A backup of the directory saves the listings, not the models. Someone still has to share the files.</p></div>
+<details><summary>How does Bitcoin help?</summary><p>Think of a library catalog. A backup can tell you which books were on the shelves, but it can’t replace the books.</p><p>NostrFace records a short code on Bitcoin for a particular version of its directory. Someone can get a backup through BitTorrent or IPFS, calculate the code from that copy and compare it with the one on Bitcoin. A match confirms the copy is the version NostrFace recorded. <a class="cite" href="https://nostrface.co/persistence" aria-label="Catalog recovery">[24]</a></p></details>
 </article>
 <article id="ipfs" aria-label="IPFS">
 
@@ -163,7 +166,7 @@
 <a href="https://www.bittorrent.org/beps/bep_0009.html">[7] Magnet links</a>
 <a href="https://github.com/transmission/transmission">[8] Transmission</a>
 <a href="https://github.com/qbittorrent/qBittorrent">[9] qBittorrent</a>
-<a href="https://raw.githubusercontent.com/nostrface/nostrface/main/README.md">[10] NostrFace code</a>
+<a href="https://github.com/nostrface/nostrface">[10] NostrFace · How it works</a>
 <a href="https://docs.ipfs.tech/concepts/bitswap/">[11] IPFS file pieces</a>
 <a href="https://docs.ipfs.tech/concepts/ipfs-gateway">[12] Gateways</a>
 <a href="https://raw.githubusercontent.com/New1Direction/OPW/main/README.md">[13] Directory instructions</a>
@@ -176,7 +179,10 @@
 <a href="https://mempool.space/api/tx/a43cad713d9babab21955e9ccf25b4aaa72fff20673246103e31492d4709fcdc">[20] Training record</a>
 <a href="https://huggingface.co/7etsuo/BROK/raw/main/README.md">[21] BROK V2 model card</a>
 <a href="https://mempool.space/api/tx/38c99ba21b83ab0e148e628e27dbf7cf3431d950489a63aecd7afb99a6da1d48">[22] Storage format</a>
-<a href="https://mempool.space/api/tx/49044121279e75df71b733fb3755c2dcb6aa7fd7bf1d3b1933960974c95c01cb">[23] Browser code</a></div>
+<a href="https://mempool.space/api/tx/49044121279e75df71b733fb3755c2dcb6aa7fd7bf1d3b1933960974c95c01cb">[23] Browser code</a>
+<a href="https://nostrface.co/persistence">[24] Catalog recovery</a>
+<a href="https://x.com/nostrface/status/2137833502251106806">[25] Backup sites</a>
+<a href="https://x.com/nostrface/status/2137834219942420742">[26] IPFS listings</a></div>
 </section>
     </main>
     <div id="footer-placeholder"></div><script src="/js/footer.js?v=build-partials-1"></script>

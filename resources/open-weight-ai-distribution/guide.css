@@ -87,3 +87,6 @@ body:has(.weights) { background:#10151c; }
  .models text { font-size:17px; }
  .models .refs { grid-template-columns:1fr 1fr; }
 }
+#nostrface figure text { font-size:17px; }
+#nostrface .how p + p { margin-top:12px; }
+#nostrface details p { margin-left:0; }
